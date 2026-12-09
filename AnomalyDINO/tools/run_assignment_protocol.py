@@ -22,6 +22,24 @@ def write_csv(path, rows):
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 
 
+def image_content_manifest(root, paths):
+    """Record the relative filenames and bytes behind a prediction or metric."""
+    return {path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in paths}
+
+
+def freeze_inputs(path, manifest, *, output_exists):
+    if path.exists():
+        if json.loads(path.read_text(encoding='utf-8')) != manifest:
+            raise ValueError(f'Inputs differ from {path}; choose a fresh output directory.')
+    elif output_exists:
+        raise ValueError(f'Existing outputs have no {path.name}; choose a fresh output directory.')
+    else:
+        temporary = path.with_suffix(f'.{uuid.uuid4().hex}.tmp')
+        temporary.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+        temporary.replace(path)
+
+
 def references(data,classes,shots,seeds):
     result={'selection':'uniform permutation without replacement; nested prefixes across shots',
             'data_root':str(data),'references':{},'support_sha256':{}}
@@ -138,10 +156,6 @@ def select_names(data,cls,shot,seed):
                       "'gpu': torch.cuda.get_device_name() if cuda_active else 'CPU', 'faiss_on_cpu': faiss_on_cpu,")
     text=text.replace("'after reference build; includes resident model, query allocations; excludes calibration job'",
                       "'includes resident model, reference build and query allocations; excludes calibration job'")
-    path.write_text(text)
-    path=tmp/'run_anomalydino.py';text=path.read_text()
-    text=replace_once(text,"get_model(args.model_name, 'cuda', smaller_edge_size=args.resolution)",
-                      "get_model(args.model_name, args.device, smaller_edge_size=args.resolution)")
     path.write_text(text)
     path=tmp/'tools/fit_reference_only_calibration.py';text=path.read_text()
     text=replace_once(text,'selected = sorted(folder.iterdir())[seed*shot:(seed+1)*shot]',
@@ -339,11 +353,29 @@ def main():
     manifest=references(data,args.objects,args.shots,args.seeds)
     mp=out/'reference_manifest.json'
     if mp.exists() and json.loads(mp.read_text())!=manifest:raise ValueError('Reference plan differs; choose another output')
+    test_images = {cls: sorted((data/cls/'test').glob('*/*.JPG')) for cls in args.objects}
+    if any(not files for files in test_images.values()):
+        raise ValueError('Missing test JPGs; check the prepared VisA view.')
+    prediction_inputs = {
+        'device': args.device,
+        'test_images': {cls: image_content_manifest(data/cls/'test', files)
+                        for cls, files in test_images.items()},
+    }
+    freeze_inputs(out/'prediction_inputs.json', prediction_inputs,
+                  output_exists=(out/'source_snapshot'/'results_VisA').exists())
     mp.write_text(json.dumps(manifest,indent=2));src=snapshot(out)
     env={**os.environ,'ANOMALYDINO_REFERENCE_MANIFEST':str(mp)}
     print('Random reference manifest:',mp,'\nIsolated source:',src,flush=True)
     if args.stage=='prepare':return
-    all_metrics=[]
+    if args.stage in ('evaluate', 'all'):
+        masks = {
+            cls: image_content_manifest(data/cls/'ground_truth',
+                                        [data/cls/'ground_truth'/file.relative_to(data/cls/'test').with_suffix('.png')
+                                         for file in files if file.parent.name != 'good'])
+            for cls, files in test_images.items()
+        }
+        freeze_inputs(out/'evaluation_inputs.json', masks,
+                      output_exists=any(out.glob('*/*-shot_seed=*/*/metrics.json')))
     for shot in args.shots:
         for seed in args.seeds:
             for res in args.resolutions:
@@ -351,11 +383,9 @@ def main():
                     job=out/f'{res}/{shot}-shot_seed={seed}/{cls}';job.mkdir(parents=True,exist_ok=True)
                     pred=src/'results_VisA'/f'dinov2_vits14_{res}'/f'{shot}-shot_preprocess=agnostic_random_{cls}'
                     if args.stage in ['predict','all']:
-                        import yaml
-                        images=list((data/cls/'test').glob('*/*.JPG'))
                         complete=(pred/f'performance_{cls}_seed={seed}.json').exists()
                         if complete:
-                            for image in images:
+                            for image in test_images[cls]:
                                 p=pred/'anomaly_maps'/f'seed={seed}'/cls/'test'/image.relative_to(data/cls/'test').with_suffix('.npy')
                                 try:np.load(p,allow_pickle=False)
                                 except (OSError,ValueError,EOFError):complete=False;break
@@ -369,7 +399,6 @@ def main():
                                        '--shot',str(shot),'--seed',str(seed),'--resolutions',str(res),'--output',str(job/'support_thresholds'),'--device',args.device],job/'threshold.log',src,env)
                             param=json.loads((job/'support_thresholds'/f'{cls}_{res}.json').read_text())
                             evaluate_job(data,cls,res,shot,seed,pred,param,job,source_root=src)
-                        all_metrics.append(json.loads((job/'metrics.json').read_text()))
                         summarize(out,args.objects)
     if args.stage in ['evaluate','all']:qualitative(data,out,args.objects,source_root=src)
     print('Completed requested stage:',args.stage,'Output:',out,flush=True)

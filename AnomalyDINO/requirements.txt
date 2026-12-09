@@ -2,7 +2,7 @@ torch
 torchvision
 opencv-python
 matplotlib
-Pillow
+Pillow>=10.1
 numpy==1.26 # numpy 2.0 not compatible at the moment
 scipy
 scikit-learn

@@ -39,10 +39,13 @@ def record(scene_dirs, output):
     contents = {}
     try:
         for index, directory in enumerate(scene_dirs, start=1):
-            (details,) = directory.glob("*_fixed448.json")
+            records = list(directory.glob("*_fixed448.json"))
+            if len(records) != 1:
+                raise ValueError(f"Expected one run JSON in {directory}, found {len(records)}")
+            details = records[0]
             run = json.loads(details.read_text(encoding="utf-8"))
-            source = Path(run["input"])
-            figure = Path(run["heatmap"])
+            source = details.parent / run["input"]
+            figure = details.parent / run["heatmap"]
             with Image.open(source) as image, Image.open(figure) as result:
                 preview = frame(f"Input {index} · {run['category']}",
                                 f"VisA sample {source.name} · fixed 448 inference", image)

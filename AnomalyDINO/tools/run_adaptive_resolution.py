@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from evaluate_resolution_fusion import CLASSES, RESOLUTIONS, atomic_json, resized_shape, restore, table
 from fit_reference_only_calibration import ANGLES, heldout_groups, patch_footprints
-from run_assignment_protocol import references
+from run_assignment_protocol import image_content_manifest, references
 from src.backbones import get_model
 from src.post_eval import _ranked_pixel_metrics, mean_top1p
 from src.utils import get_dataset_info, rotate_image
@@ -362,11 +362,15 @@ def predict(args):
                   device_name=torch.cuda.get_device_name(device) if device.type == 'cuda' else 'CPU',
                   protocol='batch-transductive' if args.mode in ('adaptive', 'threshold_iter') else
                   'unlabeled-batch-routing' if args.mode == 'route896' else 'fixed-bank',
-                  references={cls: [path.name for path in paths] for cls, (paths, _) in jobs.items()})
-    if args.mode == 'threshold_iter':
-        sources = (Path(__file__), ROOT/'src/backbones.py', ROOT/'src/utils.py', ROOT/'src/post_eval.py',
-                   ROOT/'tools/fit_reference_only_calibration.py', ROOT/'tools/evaluate_resolution_fusion.py')
-        config['source_sha256'] = hashlib.sha256(b''.join(path.read_bytes() for path in sources)).hexdigest()
+                  references={cls: [path.name for path in paths] for cls, (paths, _) in jobs.items()},
+                  support_sha256={f'{cls}/{path.name}': plan['support_sha256'][f'{cls}/{path.name}']
+                                  for cls, (paths, _) in jobs.items() for path in paths},
+                  test_images={cls: image_content_manifest(data/cls/'test', files)
+                               for cls, (_, files) in jobs.items()})
+    sources = (Path(__file__), ROOT/'src/backbones.py', ROOT/'src/utils.py', ROOT/'src/post_eval.py',
+               ROOT/'tools/fit_reference_only_calibration.py', ROOT/'tools/evaluate_resolution_fusion.py',
+               ROOT/'tools/run_assignment_protocol.py')
+    config['source_sha256'] = hashlib.sha256(b''.join(path.read_bytes() for path in sources)).hexdigest()
     manifest = args.output/'run.json'
     if manifest.exists():
         if not args.resume or json.loads(manifest.read_text()) != config:
@@ -575,6 +579,17 @@ def _stat_signature(path, content=True):
 
 def evaluate(output, image_only, pixel_variant='both'):
     config = json.loads((output/'run.json').read_text())
+    data = Path(config['data_root'])
+    if 'test_images' not in config:
+        raise ValueError('Run has no test-image manifest. Evaluate it with its original code or predict into a fresh output.')
+    for cls in config['objects']:
+        test_dir = data/cls/'test'
+        files = image_paths(test_dir, config['limit'])
+        if image_content_manifest(test_dir, files) != config['test_images'][cls]:
+            raise ValueError(f'{cls}: test images differ from the prediction run. Choose a fresh output.')
+        rows = json.loads((output/f'{cls}.json').read_text())['rows']
+        if [row['sample'] for row in rows] != [path.relative_to(test_dir).as_posix() for path in files]:
+            raise ValueError(f'{cls}: saved prediction rows differ from the test-image manifest.')
     if config['mode'] == 'threshold_iter' and not image_only:
         for variant in ('448', 'routed') if pixel_variant == 'both' else (pixel_variant,):
             evaluate_variant(output, config, False, variant)

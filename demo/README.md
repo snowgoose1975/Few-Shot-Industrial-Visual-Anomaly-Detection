@@ -24,7 +24,7 @@ Use CPU for a small smoke run when no CUDA device is available:
 python demo/demo_image.py --device cpu
 ```
 
-Options include `--data-root`, `--reference-manifest`, `--shot`, `--seed`, and `--output-dir`. The output directory receives a PNG containing the input, heatmap, and overlay, plus a JSON record with the score, exact threshold, calibration rule, selected support filenames, and run settings. The JSON stores filenames rather than local absolute paths. Each invocation gets a fresh timestamped output directory; `--output-dir` can override it.
+Options include `--data-root`, `--reference-manifest`, `--shot`, `--seed`, and `--output-dir`. Each run saves a PNG panel, a copy of the input image, and a JSON record with the score, threshold, decision, and support filenames. The record stores paths relative to the run directory, so the directory can be moved before packaging. By default the directory name includes the timestamp.
 
 ## Requirements
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -17,7 +18,7 @@ ANOMALYDINO = ROOT / "AnomalyDINO"
 sys.path.insert(0, str(ANOMALYDINO))
 sys.path.insert(0, str(ANOMALYDINO / "tools"))
 
-from run_adaptive_resolution import Bank, Encoder, build_bank, read_rgb, score  # noqa: E402
+from run_adaptive_resolution import Encoder, build_bank, read_rgb, score  # noqa: E402
 from src.backbones import get_model  # noqa: E402
 from src.utils import dists2map, get_dataset_info  # noqa: E402
 
@@ -117,8 +118,12 @@ def run(args: argparse.Namespace) -> tuple[Path, Path]:
     fig.savefig(figure_path, dpi=160)
     plt.close(fig)
 
+    input_copy = args.output_dir / "input" / args.input.name
+    input_copy.parent.mkdir(exist_ok=True)
+    if args.input.resolve() != input_copy.resolve():
+        shutil.copyfile(args.input, input_copy)
     result = {
-        "input": args.input.name, "category": args.category,
+        "input": input_copy.relative_to(args.output_dir).as_posix(), "category": args.category,
         "decision": label, "image_score": image_score,
         "threshold": threshold, "threshold_rule": "NG iff image_score > threshold",
         "score_rule": "mean of the largest 1% of patch cosine distances at 448 resolution",

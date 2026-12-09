@@ -1,0 +1,120 @@
+{
+  "source_archive": "AIAA3201_Project2_capacity_supplement.zip",
+  "run_in_archive": "AIAA3201_Project2_merge_materials/AnomalyDINO/results_adaptive/capacity_sweep_v1/cap4/1shot_seed0/",
+  "metadata": {
+    "mode": "threshold_iter",
+    "shot": 1,
+    "seed": 0,
+    "high_fraction": 0.05,
+    "low_fraction": 0.3,
+    "max_added_images": 4,
+    "device_name": "NVIDIA RTX A6000",
+    "protocol": "batch-transductive",
+    "dataset": "VisA 1cls; official test split selected via split_csv/1cls.csv",
+    "reference_manifest": "intro-to-cv/configs/anomalydino/reference_manifest.json"
+  },
+  "map_display": {
+    "shared_color_scale": [
+      0.0,
+      0.6166049342314507
+    ],
+    "restore": "Exact evaluate_resolution_fusion.restore(patch, (H,W), resolution, crop_aligned): affine_transform order=1, mode=nearest, followed by scipy Gaussian sigma=4",
+    "crop": "top-left common_shape across 224/448/896",
+    "display": "metric-input maps; visual comparison only"
+  },
+  "cases": [
+    {
+      "category": "candle",
+      "index": 0,
+      "sample": "bad/090.JPG",
+      "label": "anomaly",
+      "image": "intro-to-cv\\data\\raw\\visa\\candle\\Data\\Images\\Anomaly\\090.JPG",
+      "ground_truth": "intro-to-cv\\data\\raw\\visa\\candle\\Data\\Masks\\Anomaly\\090.png",
+      "threshold_448": 0.18023412877863104,
+      "score_896": 0.24864535440098157,
+      "common_shape": [
+        1168,
+        1242
+      ],
+      "input_size": [
+        1168,
+        1284
+      ],
+      "gt_positive_pixels": 6968,
+      "score_initial_448": 0.27210599184036255,
+      "score_final_448": 0.25895815004001965,
+      "alarm": true,
+      "route": "refined_896"
+    },
+    {
+      "category": "cashew",
+      "index": 5,
+      "sample": "bad/034.JPG",
+      "label": "anomaly",
+      "image": "intro-to-cv\\data\\raw\\visa\\cashew\\Data\\Images\\Anomaly\\034.JPG",
+      "ground_truth": "intro-to-cv\\data\\raw\\visa\\cashew\\Data\\Masks\\Anomaly\\034.png",
+      "threshold_448": 0.20670743584632872,
+      "score_896": 0.3700517443093387,
+      "common_shape": [
+        1176,
+        1250
+      ],
+      "input_size": [
+        1176,
+        1274
+      ],
+      "gt_positive_pixels": 9805,
+      "score_initial_448": 0.33655992746353147,
+      "score_final_448": 0.3358799874782562,
+      "alarm": true,
+      "route": "refined_896"
+    },
+    {
+      "category": "chewinggum",
+      "index": 4,
+      "sample": "bad/060.JPG",
+      "label": "anomaly",
+      "image": "intro-to-cv\\data\\raw\\visa\\chewinggum\\Data\\Images\\Anomaly\\060.JPG",
+      "ground_truth": "intro-to-cv\\data\\raw\\visa\\chewinggum\\Data\\Masks\\Anomaly\\060.png",
+      "threshold_448": 0.18459505836168924,
+      "score_896": 0.5811418009301027,
+      "common_shape": [
+        1118,
+        1328
+      ],
+      "input_size": [
+        1118,
+        1342
+      ],
+      "gt_positive_pixels": 14594,
+      "score_initial_448": 0.5674856652816137,
+      "score_final_448": 0.5420860747496287,
+      "alarm": true,
+      "route": "refined_896"
+    },
+    {
+      "category": "pipe_fryum",
+      "index": 0,
+      "sample": "good/166.JPG",
+      "label": "normal",
+      "image": "intro-to-cv\\data\\raw\\visa\\pipe_fryum\\Data\\Images\\Normal\\166.JPG",
+      "ground_truth": null,
+      "threshold_448": 0.16735203157771716,
+      "score_896": 0.15917958254399506,
+      "common_shape": [
+        1154,
+        1298
+      ],
+      "input_size": [
+        1154,
+        1300
+      ],
+      "gt_positive_pixels": 0,
+      "score_initial_448": 0.2635157054120844,
+      "score_final_448": 0.19278883934020996,
+      "alarm": true,
+      "route": "refined_896"
+    }
+  ],
+  "source_archive_location": "Project workspace root beside intro-to-cv"
+}
