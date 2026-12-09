@@ -1,6 +1,6 @@
 # Single-image AnomalyDINO demo
 
-The demo runs the DINOv2 ViT-S/14 backbone at fixed 448 resolution. It builds a patch memory bank from normal training images selected by the frozen manifest at `configs/anomalydino/reference_manifest.json`, which is shared with the reported experiments. The category, shot count and seed determine the support images. The default input is `candle/Data/Images/Anomaly/001.JPG`.
+The demo runs the DINOv2 ViT-S/14 backbone at fixed 448 resolution. It builds a patch memory bank from normal training images selected by the frozen manifest at `configs/anomalydino/reference_manifest.json`. The manifest stores the prepared AnomalyDINO view's `data_root` and SHA-256 hashes of every selected support; the demo verifies the same files in the raw VisA tree before use. The category, shot count and seed determine the support images. The default input is `candle/Data/Images/Anomaly/001.JPG`.
 
 The image score is the mean of the largest 1% of patch cosine distances. The alarm threshold is calibrated from the support images only: for each support, held-out patches are scored against the remaining support/rotation bank, and the threshold is the maximum top-1% score across supports. The decision is **NG iff score > threshold**. This is an empirical support-only threshold, not a guaranteed false-positive rate. The plotted heatmap is the restored and smoothed 448 patch-distance map; its colors are normalized for display and are not a separate pixel-level classifier.
 

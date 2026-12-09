@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import uuid
 
 import numpy as np
 
@@ -73,10 +74,8 @@ def snapshot(out):
         if recorded.get('source_fingerprint') != fingerprint:
             raise ValueError(f'Existing source snapshot is stale; choose a fresh output: {out}')
         return dst
-    tmp=out/'source_snapshot.tmp'
-    if tmp.exists():
-        raise ValueError(f'Incomplete source snapshot staging directory exists; choose a fresh output: {out}')
-    tmp.mkdir(exist_ok=True);(tmp/'tools').mkdir(exist_ok=True)
+    tmp=out/f'source_snapshot.tmp.{os.getpid()}.{uuid.uuid4().hex}'
+    tmp.mkdir();(tmp/'tools').mkdir()
     shutil.copytree(ROOT/'src',tmp/'src',ignore=shutil.ignore_patterns('__pycache__'),dirs_exist_ok=True)
     for name in ['run_anomalydino.py','LICENSE','requirements.txt']:shutil.copy2(ROOT/name,tmp/name)
     shutil.copy2(ROOT/'tools/fit_reference_only_calibration.py',tmp/'tools/fit_reference_only_calibration.py')

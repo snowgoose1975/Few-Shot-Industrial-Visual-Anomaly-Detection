@@ -703,7 +703,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--stage', choices=('predict', 'evaluate', 'all'), default='all')
     parser.add_argument('--mode', choices=MODES, default='adaptive')
-    parser.add_argument('--data-root', type=Path, default=ROOT.parent/'spot-diff/VisA_pytorch/1cls')
+    parser.add_argument('--data-root', type=Path, default=ROOT.parent/'data/visa_pytorch/1cls')
     parser.add_argument('--objects', nargs='+', choices=CLASSES, default=list(CLASSES))
     parser.add_argument('--reference-manifest', type=Path)
     parser.add_argument('--shot', type=int, default=1)
