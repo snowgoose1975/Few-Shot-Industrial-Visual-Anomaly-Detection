@@ -350,6 +350,10 @@ def predict(args):
         files = image_paths(data/cls/'test', args.limit)
         if not all(path.is_file() for path in paths) or not files:
             raise ValueError(f'Missing selected supports or test images: {cls}')
+        for name, path in zip(chosen, paths):
+            expected = plan.get('support_sha256', {}).get(f'{cls}/{name}')
+            if expected is None or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                raise ValueError(f'Support image content differs from reference manifest: {cls}/{name}')
         jobs[cls] = (paths, files)
     args.output.mkdir(parents=True, exist_ok=args.resume)
     settings = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()

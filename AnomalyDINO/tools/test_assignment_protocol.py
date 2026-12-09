@@ -54,6 +54,8 @@ with tempfile.TemporaryDirectory() as tmp:
         detector.run_anomaly_detection(Model(),'toy',str(data),1,{'toy':['bad']},str(output),
                                        masking=False,rotation=False,faiss_on_cpu=True,save_examples=False)
         synchronize.assert_not_called();reset_peak.assert_not_called()
+    upstream_detection = (Path(__file__).resolve().parents[1]/'src/detection.py').read_text()
+    assert 'if torch.cuda.is_available() and str(getattr(model, "device", "cuda")).startswith("cuda"):' in upstream_detection
     perf=json.loads((output/'performance_toy_seed=0.json').read_text())
     assert perf['memory_bank_vectors']==4 and perf['memory_bank_vector_bytes']==48
     assert perf['feature_extraction_mean_s']>=0 and perf['scoring_mean_s']>=0

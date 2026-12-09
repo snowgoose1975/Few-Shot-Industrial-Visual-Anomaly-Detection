@@ -6,6 +6,14 @@ dist/
 wheels/
 *.egg-info
 
+# Local credentials and signing keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
 # Virtual environments
 .venv
 

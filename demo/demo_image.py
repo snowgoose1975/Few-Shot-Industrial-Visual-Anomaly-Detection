@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from datetime import datetime
@@ -39,6 +40,12 @@ def select_supports(data_root: Path, manifest_path: Path, category: str, shot: i
     missing = [path.name for path in paths if not path.is_file()]
     if missing:
         raise FileNotFoundError(f"Selected support images missing from {normal_dir}: {missing}")
+    expected_hashes = manifest.get("support_sha256", {})
+    for path in paths:
+        expected = expected_hashes.get(f"{category}/{path.name}")
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if expected is None or actual != expected:
+            raise ValueError(f"Support image content differs from reference manifest: {category}/{path.name}")
     return paths
 
 

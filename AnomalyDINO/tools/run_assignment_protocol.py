@@ -23,7 +23,7 @@ def write_csv(path, rows):
 
 def references(data,classes,shots,seeds):
     result={'selection':'uniform permutation without replacement; nested prefixes across shots',
-            'data_root':str(data),'references':{}}
+            'data_root':str(data),'references':{},'support_sha256':{}}
     for cls in classes:
         names=sorted(p.name for p in (data/cls/'train/good').iterdir() if p.is_file())
         if len(names)<max(shots):raise ValueError(f'Too few normal references: {cls}')
@@ -31,6 +31,10 @@ def references(data,classes,shots,seeds):
             class_id=int.from_bytes(hashlib.sha256(cls.encode()).digest()[:4],'little')
             rng=np.random.default_rng(np.random.SeedSequence([seed,class_id]))
             chosen=[names[i] for i in rng.permutation(len(names))[:max(shots)]]
+            for name in chosen:
+                key=f'{cls}/{name}'
+                if key not in result['support_sha256']:
+                    result['support_sha256'][key]=hashlib.sha256((data/cls/'train/good'/name).read_bytes()).hexdigest()
             for shot in shots:result['references'][f'{cls}/{shot}/{seed}']=chosen[:shot]
     return result
 
@@ -70,6 +74,8 @@ def snapshot(out):
             raise ValueError(f'Existing source snapshot is stale; choose a fresh output: {out}')
         return dst
     tmp=out/'source_snapshot.tmp'
+    if tmp.exists():
+        raise ValueError(f'Incomplete source snapshot staging directory exists; choose a fresh output: {out}')
     tmp.mkdir(exist_ok=True);(tmp/'tools').mkdir(exist_ok=True)
     shutil.copytree(ROOT/'src',tmp/'src',ignore=shutil.ignore_patterns('__pycache__'),dirs_exist_ok=True)
     for name in ['run_anomalydino.py','LICENSE','requirements.txt']:shutil.copy2(ROOT/name,tmp/name)
@@ -81,6 +87,11 @@ def select_names(data,cls,shot,seed):
     if Path(data).resolve()!=Path(manifest['data_root']).resolve():raise ValueError('Dataset root differs')
     names=manifest['references'][f'{cls}/{shot}/{seed}']
     if len(names)!=shot or len(set(names))!=shot:raise ValueError('Invalid reference manifest')
+    for name in names:
+        expected=manifest.get('support_sha256',{}).get(f'{cls}/{name}')
+        if expected is None:raise ValueError(f'Missing support hash: {cls}/{name}')
+        actual=__import__('hashlib').sha256((Path(data)/cls/'train/good'/name).read_bytes()).hexdigest()
+        if actual!=expected:raise ValueError(f'Support image content differs from manifest: {cls}/{name}')
     return names
 ''')
     path=tmp/'src/detection.py';text=path.read_text()
@@ -117,8 +128,9 @@ def select_names(data,cls,shot,seed):
                       "    cuda_active = torch.cuda.is_available() and str(getattr(model, 'device', 'cuda')).startswith('cuda')\n"
                       "    if cuda_active: torch.cuda.reset_peak_memory_stats()\n"
                       "    with torch.inference_mode():")
-    text=replace_once(text,'                torch.cuda.synchronize() # Synchronize CUDA kernels before measuring time',
-                      '                if cuda_active: torch.cuda.synchronize()')
+    guarded_sync = ('                if torch.cuda.is_available() and str(getattr(model, "device", "cuda")).startswith("cuda"):\n'
+                    '                    torch.cuda.synchronize() # Synchronize CUDA kernels before measuring time')
+    text=replace_once(text,guarded_sync,'                if cuda_active: torch.cuda.synchronize()')
     text=text.replace("'peak_gpu_allocated_bytes': int(torch.cuda.max_memory_allocated()),",
                       "'peak_gpu_allocated_bytes': int(torch.cuda.max_memory_allocated()) if cuda_active else None,")
     text=text.replace("'peak_gpu_reserved_bytes': int(torch.cuda.max_memory_reserved()),",

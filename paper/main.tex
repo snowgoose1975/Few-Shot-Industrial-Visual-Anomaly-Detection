@@ -1,5 +1,5 @@
-% CVPR camera-ready manuscript source. Compile with the official CVPR 2026 kit.
-% Replace author placeholders and Canvas-only arXiv ID before submission.
+% CVPR camera-ready course manuscript source. Compile with the official CVPR 2026 kit.
+% The course arXiv ID is added only to the Canvas copy after assignment.
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \usepackage[final]{cvpr}
 \usepackage{times}
@@ -145,7 +145,7 @@ The admission gate controls contamination risk. Across 11,520 evaluation occurre
 
 \begin{table*}[t]
 \centering\small
-\caption{One-shot capacity ablation, mean over three seeds. Routed maps use 896 pixels for alarmed images. Fixed 448 maps cover the full image; routed maps use the adaptive pipeline's shared ROI. Pixel metrics therefore compare each route within its own evaluation scope. Metrics in percent.}
+\caption{One-shot capacity ablation, mean over three seeds. All pixel metrics use the adaptive pipeline's shared ROI. The 448-only route uses 448-pixel maps throughout; the routed variant substitutes 896-pixel maps for alarmed images. Metrics are directly comparable within this shared region. Values are percentages.}
 \label{tab:capacity}
 \begin{tabular}{c|cc|cc|cc}
 \toprule
