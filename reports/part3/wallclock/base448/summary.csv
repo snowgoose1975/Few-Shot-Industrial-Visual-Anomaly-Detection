@@ -1,0 +1,2 @@
+﻿mode,classes,images,I_AUROC,I_AP,P_AUROC,P_AP,AUPRO_0_3,bank_s,inference_s,inference_with_maps_s,bank_and_inference_with_maps_s,inference_ms_per_image,inference_with_maps_ms_per_image,bank_and_inference_with_maps_ms_per_image
+base448,6,960,0.9526666666666667,0.9700731083209196,0.9776258336398325,0.446477926498207,0.9414697287105085,7.198678851593286,105.1591226910241,301.7825740557164,308.9812529073097,109.5407528031501,314.3568479747046,321.85547177844757

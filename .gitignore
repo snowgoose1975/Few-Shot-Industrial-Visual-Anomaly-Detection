@@ -16,7 +16,7 @@ wheels/
 
 # Notebook caches and Windows download metadata
 .ipynb_checkpoints/
-*:Zone.Identifier
+*Zone.Identifier
 
 # Reversible local archives and assistant planning notes
 /.local_archive/
@@ -29,5 +29,21 @@ wheels/
 /.agents/
 /.codex/
 /.aws/
+/AnomalyDINO/results_*/
+/AnomalyDINO/.venv/
+/paper/build/
+/paper/main.pdf
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.brf
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/demo/output/
+/demo/runs/
+/*.zip
+/*.tar.gz
 .pytest_cache/
 .ruff_cache/

@@ -1,0 +1,22 @@
+{
+  "input": "candle/Data/Images/Anomaly/001.JPG",
+  "category": "candle",
+  "decision": "NG",
+  "image_score": 0.3805324218489907,
+  "threshold": 0.180233971639113,
+  "threshold_rule": "NG iff image_score > threshold",
+  "score_rule": "mean of the largest 1% of patch cosine distances at 448 resolution",
+  "threshold_source": "maximum same-image held-out score across selected normal supports; reference-only rotation/patch holdout calibration",
+  "resolution": 448,
+  "model": "dinov2_vits14",
+  "device": "cpu",
+  "support_images": [
+    "0859.JPG"
+  ],
+  "support_seed": 0,
+  "support_shot": 1,
+  "support_calibration_coverage": [
+    0.9022140221402214
+  ],
+  "heatmap": "anomaly.png"
+}

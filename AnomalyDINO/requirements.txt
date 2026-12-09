@@ -1,0 +1,15 @@
+torch
+torchvision
+opencv-python
+matplotlib
+Pillow
+numpy==1.26 # numpy 2.0 not compatible at the moment
+scipy
+scikit-learn
+faiss-cpu==1.7.4
+tqdm
+tifffile
+argparse
+PyYAML
+pandas
+threadpoolctl

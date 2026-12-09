@@ -13,6 +13,7 @@ def main() -> None:
         "autoencoder": "intro_to_cv.baselines.autoencoder.cli",
         "autoencoder-eval": "intro_to_cv.baselines.autoencoder.evaluate",
         "compare": "intro_to_cv.experiments.compare",
+        "part1-formal": "intro_to_cv.experiments.formal",
     }
     parser = argparse.ArgumentParser(description="VisA Part 1 baselines (CPU)")
     parser.add_argument("command", choices=commands)

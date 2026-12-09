@@ -1,0 +1,2 @@
+﻿mode,classes,images,I_AUROC,I_AP,P_AUROC,P_AP,AUPRO_0_3,bank_s,inference_s,inference_with_maps_s,bank_and_inference_with_maps_s,inference_ms_per_image,inference_with_maps_ms_per_image,bank_and_inference_with_maps_ms_per_image
+mean3,6,960,0.9610777777777777,0.9761598290873087,0.9876644203922823,0.509913618540825,0.9516078486241989,16.58073921734467,402.2705641402863,939.3587079136632,955.9394471310079,419.0318376461316,978.4986540767326,995.7702574281333

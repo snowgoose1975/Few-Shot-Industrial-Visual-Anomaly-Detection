@@ -1,0 +1,6 @@
+﻿source,cap,images,anomalies,checked,checked_anomaly,blocked_anomaly,admitted_anomaly,blocked_normal,admitted_normal,blocked_anomaly_above_threshold,blocked_anomaly_invalid_foreground,blocked_anomaly_nonfinite,blocked_anomaly_initial448,blocked_anomaly_newly_eligible,anomaly_block_rate
+cap0,0,11520,7200,0,0,0,0,0,0,0,0,0,0,0,
+cap1,1,11520,7200,255,0,0,0,39,216,0,0,0,0,0,
+cap2,2,11520,7200,552,7,7,0,114,431,7,0,0,1,6,1.0
+cap4,4,11520,7200,1087,14,13,1,222,851,13,0,0,4,9,0.9285714285714286
+cap8,8,11520,7200,2205,128,98,30,432,1645,98,0,0,51,47,0.765625

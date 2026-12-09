@@ -1,0 +1,420 @@
+{
+  "selection": "uniform permutation without replacement; nested prefixes across shots",
+  "data_root": "data/visa_pytorch/1cls",
+  "references": {
+    "candle/1/0": [
+      "0859.JPG"
+    ],
+    "candle/2/0": [
+      "0859.JPG",
+      "0968.JPG"
+    ],
+    "candle/4/0": [
+      "0859.JPG",
+      "0968.JPG",
+      "0251.JPG",
+      "0278.JPG"
+    ],
+    "candle/8/0": [
+      "0859.JPG",
+      "0968.JPG",
+      "0251.JPG",
+      "0278.JPG",
+      "0122.JPG",
+      "0095.JPG",
+      "0202.JPG",
+      "0695.JPG"
+    ],
+    "candle/1/1": [
+      "0906.JPG"
+    ],
+    "candle/2/1": [
+      "0906.JPG",
+      "0193.JPG"
+    ],
+    "candle/4/1": [
+      "0906.JPG",
+      "0193.JPG",
+      "0607.JPG",
+      "0009.JPG"
+    ],
+    "candle/8/1": [
+      "0906.JPG",
+      "0193.JPG",
+      "0607.JPG",
+      "0009.JPG",
+      "0216.JPG",
+      "0862.JPG",
+      "0001.JPG",
+      "0436.JPG"
+    ],
+    "candle/1/2": [
+      "0939.JPG"
+    ],
+    "candle/2/2": [
+      "0939.JPG",
+      "0533.JPG"
+    ],
+    "candle/4/2": [
+      "0939.JPG",
+      "0533.JPG",
+      "0233.JPG",
+      "0938.JPG"
+    ],
+    "candle/8/2": [
+      "0939.JPG",
+      "0533.JPG",
+      "0233.JPG",
+      "0938.JPG",
+      "0874.JPG",
+      "0536.JPG",
+      "0000.JPG",
+      "0242.JPG"
+    ],
+    "capsules/1/0": [
+      "289.JPG"
+    ],
+    "capsules/2/0": [
+      "289.JPG",
+      "125.JPG"
+    ],
+    "capsules/4/0": [
+      "289.JPG",
+      "125.JPG",
+      "060.JPG",
+      "406.JPG"
+    ],
+    "capsules/8/0": [
+      "289.JPG",
+      "125.JPG",
+      "060.JPG",
+      "406.JPG",
+      "039.JPG",
+      "420.JPG",
+      "579.JPG",
+      "206.JPG"
+    ],
+    "capsules/1/1": [
+      "593.JPG"
+    ],
+    "capsules/2/1": [
+      "593.JPG",
+      "029.JPG"
+    ],
+    "capsules/4/1": [
+      "593.JPG",
+      "029.JPG",
+      "544.JPG",
+      "171.JPG"
+    ],
+    "capsules/8/1": [
+      "593.JPG",
+      "029.JPG",
+      "544.JPG",
+      "171.JPG",
+      "568.JPG",
+      "521.JPG",
+      "351.JPG",
+      "388.JPG"
+    ],
+    "capsules/1/2": [
+      "357.JPG"
+    ],
+    "capsules/2/2": [
+      "357.JPG",
+      "439.JPG"
+    ],
+    "capsules/4/2": [
+      "357.JPG",
+      "439.JPG",
+      "078.JPG",
+      "390.JPG"
+    ],
+    "capsules/8/2": [
+      "357.JPG",
+      "439.JPG",
+      "078.JPG",
+      "390.JPG",
+      "223.JPG",
+      "217.JPG",
+      "085.JPG",
+      "243.JPG"
+    ],
+    "cashew/1/0": [
+      "436.JPG"
+    ],
+    "cashew/2/0": [
+      "436.JPG",
+      "410.JPG"
+    ],
+    "cashew/4/0": [
+      "436.JPG",
+      "410.JPG",
+      "193.JPG",
+      "381.JPG"
+    ],
+    "cashew/8/0": [
+      "436.JPG",
+      "410.JPG",
+      "193.JPG",
+      "381.JPG",
+      "184.JPG",
+      "161.JPG",
+      "343.JPG",
+      "444.JPG"
+    ],
+    "cashew/1/1": [
+      "183.JPG"
+    ],
+    "cashew/2/1": [
+      "183.JPG",
+      "005.JPG"
+    ],
+    "cashew/4/1": [
+      "183.JPG",
+      "005.JPG",
+      "178.JPG",
+      "282.JPG"
+    ],
+    "cashew/8/1": [
+      "183.JPG",
+      "005.JPG",
+      "178.JPG",
+      "282.JPG",
+      "179.JPG",
+      "343.JPG",
+      "481.JPG",
+      "270.JPG"
+    ],
+    "cashew/1/2": [
+      "422.JPG"
+    ],
+    "cashew/2/2": [
+      "422.JPG",
+      "267.JPG"
+    ],
+    "cashew/4/2": [
+      "422.JPG",
+      "267.JPG",
+      "009.JPG",
+      "001.JPG"
+    ],
+    "cashew/8/2": [
+      "422.JPG",
+      "267.JPG",
+      "009.JPG",
+      "001.JPG",
+      "134.JPG",
+      "135.JPG",
+      "057.JPG",
+      "054.JPG"
+    ],
+    "chewinggum/1/0": [
+      "328.JPG"
+    ],
+    "chewinggum/2/0": [
+      "328.JPG",
+      "203.JPG"
+    ],
+    "chewinggum/4/0": [
+      "328.JPG",
+      "203.JPG",
+      "406.JPG",
+      "394.JPG"
+    ],
+    "chewinggum/8/0": [
+      "328.JPG",
+      "203.JPG",
+      "406.JPG",
+      "394.JPG",
+      "417.JPG",
+      "123.JPG",
+      "058.JPG",
+      "393.JPG"
+    ],
+    "chewinggum/1/1": [
+      "453.JPG"
+    ],
+    "chewinggum/2/1": [
+      "453.JPG",
+      "021.JPG"
+    ],
+    "chewinggum/4/1": [
+      "453.JPG",
+      "021.JPG",
+      "483.JPG",
+      "209.JPG"
+    ],
+    "chewinggum/8/1": [
+      "453.JPG",
+      "021.JPG",
+      "483.JPG",
+      "209.JPG",
+      "196.JPG",
+      "359.JPG",
+      "018.JPG",
+      "195.JPG"
+    ],
+    "chewinggum/1/2": [
+      "180.JPG"
+    ],
+    "chewinggum/2/2": [
+      "180.JPG",
+      "120.JPG"
+    ],
+    "chewinggum/4/2": [
+      "180.JPG",
+      "120.JPG",
+      "417.JPG",
+      "271.JPG"
+    ],
+    "chewinggum/8/2": [
+      "180.JPG",
+      "120.JPG",
+      "417.JPG",
+      "271.JPG",
+      "298.JPG",
+      "054.JPG",
+      "029.JPG",
+      "287.JPG"
+    ],
+    "fryum/1/0": [
+      "203.JPG"
+    ],
+    "fryum/2/0": [
+      "203.JPG",
+      "424.JPG"
+    ],
+    "fryum/4/0": [
+      "203.JPG",
+      "424.JPG",
+      "180.JPG",
+      "477.JPG"
+    ],
+    "fryum/8/0": [
+      "203.JPG",
+      "424.JPG",
+      "180.JPG",
+      "477.JPG",
+      "355.JPG",
+      "451.JPG",
+      "153.JPG",
+      "439.JPG"
+    ],
+    "fryum/1/1": [
+      "001.JPG"
+    ],
+    "fryum/2/1": [
+      "001.JPG",
+      "197.JPG"
+    ],
+    "fryum/4/1": [
+      "001.JPG",
+      "197.JPG",
+      "218.JPG",
+      "306.JPG"
+    ],
+    "fryum/8/1": [
+      "001.JPG",
+      "197.JPG",
+      "218.JPG",
+      "306.JPG",
+      "208.JPG",
+      "483.JPG",
+      "135.JPG",
+      "210.JPG"
+    ],
+    "fryum/1/2": [
+      "160.JPG"
+    ],
+    "fryum/2/2": [
+      "160.JPG",
+      "291.JPG"
+    ],
+    "fryum/4/2": [
+      "160.JPG",
+      "291.JPG",
+      "063.JPG",
+      "033.JPG"
+    ],
+    "fryum/8/2": [
+      "160.JPG",
+      "291.JPG",
+      "063.JPG",
+      "033.JPG",
+      "475.JPG",
+      "361.JPG",
+      "236.JPG",
+      "059.JPG"
+    ],
+    "pipe_fryum/1/0": [
+      "489.JPG"
+    ],
+    "pipe_fryum/2/0": [
+      "489.JPG",
+      "163.JPG"
+    ],
+    "pipe_fryum/4/0": [
+      "489.JPG",
+      "163.JPG",
+      "286.JPG",
+      "146.JPG"
+    ],
+    "pipe_fryum/8/0": [
+      "489.JPG",
+      "163.JPG",
+      "286.JPG",
+      "146.JPG",
+      "219.JPG",
+      "327.JPG",
+      "043.JPG",
+      "173.JPG"
+    ],
+    "pipe_fryum/1/1": [
+      "005.JPG"
+    ],
+    "pipe_fryum/2/1": [
+      "005.JPG",
+      "431.JPG"
+    ],
+    "pipe_fryum/4/1": [
+      "005.JPG",
+      "431.JPG",
+      "340.JPG",
+      "282.JPG"
+    ],
+    "pipe_fryum/8/1": [
+      "005.JPG",
+      "431.JPG",
+      "340.JPG",
+      "282.JPG",
+      "048.JPG",
+      "031.JPG",
+      "432.JPG",
+      "020.JPG"
+    ],
+    "pipe_fryum/1/2": [
+      "447.JPG"
+    ],
+    "pipe_fryum/2/2": [
+      "447.JPG",
+      "224.JPG"
+    ],
+    "pipe_fryum/4/2": [
+      "447.JPG",
+      "224.JPG",
+      "381.JPG",
+      "179.JPG"
+    ],
+    "pipe_fryum/8/2": [
+      "447.JPG",
+      "224.JPG",
+      "381.JPG",
+      "179.JPG",
+      "144.JPG",
+      "305.JPG",
+      "313.JPG",
+      "055.JPG"
+    ]
+  }
+}

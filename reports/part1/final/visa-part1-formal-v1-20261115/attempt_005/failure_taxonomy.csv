@@ -1,0 +1,25 @@
+case_id,outcome,category,method,primary_hypothesized_cause,figure
+case_01,FN,candle,autoencoder,Small or weak defect after resizing,cases/case_01_candle_093_seed2.png
+case_02,FN,candle,autoencoder,Small or weak defect after resizing,cases/case_02_candle_003_seed0.png
+case_03,FP,candle,autoencoder,Normal geometry or alignment residual,cases/case_03_candle_0469_seed0.png
+case_04,FP,candle,autoencoder,"Normal texture, reflectance or lighting residual",cases/case_04_candle_0479_seed0.png
+case_05,FN,capsules,template,Small or weak defect after resizing,cases/case_05_capsules_036_seed2.png
+case_06,FN,capsules,template,Small or weak defect after resizing,cases/case_06_capsules_092_seed0.png
+case_07,FP,capsules,template,Normal geometry or alignment residual,cases/case_07_capsules_488_seed0.png
+case_08,FP,capsules,template,Normal geometry or alignment residual,cases/case_08_capsules_324_seed1.png
+case_09,FN,cashew,template,Small or weak defect after resizing,cases/case_09_cashew_057_seed0.png
+case_10,FN,cashew,autoencoder,Small or weak defect after resizing,cases/case_10_cashew_067_seed1.png
+case_11,FP,cashew,autoencoder,"Normal texture, reflectance or lighting residual",cases/case_11_cashew_484_seed1.png
+case_12,FP,cashew,autoencoder,Normal geometry or alignment residual,cases/case_12_cashew_467_seed1.png
+case_13,FN,chewinggum,autoencoder,Local structure obscured by normal responses,cases/case_13_chewinggum_001_seed2.png
+case_14,FN,chewinggum,autoencoder,Local structure obscured by normal responses,cases/case_14_chewinggum_053_seed2.png
+case_15,FP,chewinggum,template,Normal geometry or alignment residual,cases/case_15_chewinggum_460_seed2.png
+case_16,FP,chewinggum,template,Normal geometry or alignment residual,cases/case_16_chewinggum_148_seed1.png
+case_17,FN,fryum,template,Local structure obscured by normal responses,cases/case_17_fryum_046_seed2.png
+case_18,FN,fryum,autoencoder,Small or weak defect after resizing,cases/case_18_fryum_018_seed0.png
+case_19,FP,fryum,autoencoder,"Normal texture, reflectance or lighting residual",cases/case_19_fryum_013_seed2.png
+case_20,FP,fryum,autoencoder,"Normal texture, reflectance or lighting residual",cases/case_20_fryum_023_seed1.png
+case_21,FN,pipe_fryum,autoencoder,Local structure obscured by normal responses,cases/case_21_pipe_fryum_096_seed0.png
+case_22,FN,pipe_fryum,autoencoder,Small or weak defect after resizing,cases/case_22_pipe_fryum_069_seed0.png
+case_23,FP,pipe_fryum,autoencoder,"Normal texture, reflectance or lighting residual",cases/case_23_pipe_fryum_104_seed2.png
+case_24,FP,pipe_fryum,autoencoder,"Normal texture, reflectance or lighting residual",cases/case_24_pipe_fryum_006_seed2.png
