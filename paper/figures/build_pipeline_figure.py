@@ -4,7 +4,7 @@ from pathlib import Path
 import math
 
 OUT = Path(__file__).resolve().parent / 'pipeline.pdf'
-# 7.0 x 2.55 in, to span both manuscript columns.
+# Span both manuscript columns.
 W, H = 504, 165.6
 NAVY = HexColor('#18324A')
 BLUE = HexColor('#2D6A9F')
@@ -12,32 +12,25 @@ OCHRE = HexColor('#A96C13')
 TEAL = HexColor('#167D78')
 RED = HexColor('#B44F47')
 TEXT = HexColor('#253744')
-MUTED = HexColor('#5E6D77')
-RULE = HexColor('#CAD3D9')
 
 c = canvas.Canvas(str(OUT), pagesize=(W,H), pageCompression=1)
-c.translate(0, -36)
+c.translate(0, -21)
 c.setTitle('AnomalyDINO inference and adaptive-resolution routing')
 c.setAuthor('AIAA3201 project figure')
 
-# Compact heading and route legend.
-c.setFillColor(NAVY); c.setFont('Helvetica-Bold', 11.2)
-c.drawString(12, 186, 'Adaptive resolution routing')
-c.setFillColor(MUTED); c.setFont('Helvetica', 10.0)
-c.drawString(12, 174, 'One frozen DINOv2 backbone at 224, 448, and 896 pixels')
 # legend
 c.setStrokeColor(BLUE); c.setLineWidth(2.0); c.line(12,162,29,162)
-c.setFillColor(TEXT); c.setFont('Helvetica',10); c.drawString(33,159.4,'448 score / map path')
+c.setFillColor(TEXT); c.setFont('Helvetica',10); c.drawString(33,159.4,'448 scoring')
 c.setStrokeColor(OCHRE); c.setLineWidth(1.25); c.setDash(3,2.2); c.line(145,162,162,162); c.setDash()
-c.setFillColor(TEXT); c.setFont('Helvetica',10); c.drawString(166,159.4,'candidate control')
+c.setFillColor(TEXT); c.setFont('Helvetica',10); c.drawString(166,159.4,'Candidate screening')
 c.setStrokeColor(TEAL); c.setLineWidth(1.8); c.line(286,162,303,162)
-c.setFillColor(TEXT); c.setFont('Helvetica',10); c.drawString(307,159.4,'bank update and feedback')
+c.setFillColor(TEXT); c.setFont('Helvetica',10); c.drawString(307,159.4,'Memory update')
 
-# Group rules and stage labels.
-stages=[(12,132,'A  INITIAL PASS'),(157,371,'B  ADMISSION + RESCORING'),(379,492,'C  FINAL MAP ROUTE')]
-for x0,x1,label in stages:
-    c.setStrokeColor(RULE); c.setLineWidth(.65); c.line(x0,140,x1,140)
-    c.setFillColor(NAVY); c.setFont('Helvetica-Bold',10); c.drawString(x0,142,label)
+stages = [(12, 'A  Initial scoring'), (157, 'B  Memory update'), (379, 'C  Map selection')]
+for x, label in stages:
+    c.setFillColor(NAVY)
+    c.setFont('Helvetica-Bold', 10)
+    c.drawString(x, 142, label)
 
 # Card styling: restrained white cards, colored top rule, no decorative backgrounds.
 def card(x,y,w,h,head,body,accent,head_size=9.1,body_size=8.25):
@@ -66,10 +59,10 @@ def arrow(points,color,width=1.8,dash=None,head=5):
     c.drawPath(q,stroke=0,fill=1)
 
 # Direct, uninterrupted 448 trunk: A -> B -> C.
-card(12,96,120,39,'INITIAL 448 SCORE',['score batch; cache maps', 'and 448 patch keys'],BLUE,9.2,9.0)
-card(166,96,194,39,'LATEST 448 SCORES',['keep admitted scores fixed',
+card(12,96,120,39,'Initial 448 scores',['Score and cache maps', 'and patch descriptors'],BLUE,9.2,9.0)
+card(166,96,194,39,'Updated 448 scores',['keep admitted scores fixed',
     'rescore the remaining images'],BLUE,9.3,9.0)
-card(386,96,106,39,'FINAL 448 ALARM',['Score > threshold'],NAVY)
+card(386,96,106,39,'448 decision',['Score > threshold'],NAVY)
 arrow([(132,115.5),(166,115.5)],BLUE,2.2)
 arrow([(360,115.5),(386,115.5)],BLUE,2.2)
 
@@ -77,8 +70,8 @@ arrow([(360,115.5),(386,115.5)],BLUE,2.2)
 # Branch from latest 448 score into the gate; main 448 trunk remains intact.
 arrow([(211,96),(211,83)],OCHRE,1.25,(3,2.2))
 c.setFillColor(OCHRE); c.setFont('Helvetica-Bold',10); c.drawString(216,88,'Candidates')
-card(166,48,96,34,'224 FROZEN GATE',['fixed reference bank'],OCHRE,8.3,9.0)
-card(274,48,96,34,'GROW 448 BANK',['add cached 448 keys'],TEAL,8.3,9.0)
+card(166,48,96,34,'224 gate',['fixed reference bank'],OCHRE,8.3,9.0)
+card(274,48,96,34,'Update 448 bank',['Add cached patches'],TEAL,8.3,9.0)
 # Gate admission transfers cached 448 vectors, never 224 vectors.
 arrow([(262,65),(274,65)],TEAL,1.8)
 # Updated bank causes only the remaining images to be rescored at 448.
