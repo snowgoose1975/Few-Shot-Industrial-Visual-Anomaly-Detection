@@ -107,6 +107,7 @@ At eight shots, candle image AUROC changes from 92.94 to 92.91, with a macro ima
 \centering\small
 \caption{Category-level image and pixel AUROC in percent, averaged over seeds 0, 1, and 2. Bold marks the best displayed value among methods for the same category, shot and metric. Seed-level scores and standard deviations are in the accompanying CSV.}
 \label{tab:classes}
+\renewcommand{\arraystretch}{0.94}
 \begin{tabular}{cl@{\quad}ccc@{\quad}ccc}
 \toprule
  & & \multicolumn{3}{c}{Image AUROC} & \multicolumn{3}{c}{Pixel AUROC}\\
@@ -138,42 +139,35 @@ Shot & Before & After & Before & After & Before & After & 896 (\%)\\
 \end{tabular}
 \end{table*}
 
+At one shot, the trade-off differs by category. Across the three seeds, chewing gum's false-positive rate drops by 47.33 percentage points and recall drops by 3.00 points. For cashew, the corresponding drops are 15.33 and 9.00 points. The cost of reducing false alarms varies across categories under the same update rule.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/course_v2_cases.pdf}
+\caption{Five difficult cases from the improved 1-shot, seed-0 run. Each column shows the input, official mask, and actual map used for evaluation. Gold boxes indicate where to look for small annotated defects. Heatmaps share a display scale. Each footer gives the 448 score and threshold. FP and FN denote false positives and false negatives.}
+\label{fig:cases}
+\end{figure*}
+
 \subsection{Efficiency}
 Both DINO runs use an NVIDIA RTX A6000 with four host threads. Table~\ref{tab:efficiency} reports average elapsed inference time per test image, weighted by image count across categories and seeds, and the maximum peak allocated GPU memory over those runs. Timing includes reading, preprocessing, feature extraction and scoring. The improved timing also includes candidate checking, 448 rescoring and the 896 passes taken. The table excludes initial bank construction, CPU heatmap restoration, score file writing and metric computation.
 
 The improved implementation runs faster and allocates more GPU memory in this setup. The timing difference includes CPU FAISS retrieval in the official run and GPU PyTorch retrieval in the improved run. Peak allocated memory includes the resident model, bank construction and inference. Official memory excludes the separate threshold process. The 448 path stores extra query features and the improved variant holds banks at three resolutions, which matters when references increase. About 52--68\% of images go to 896, depending on the shot count, so these runs also show how sensitive the workload is to the alarm threshold. The lightweight CPU template takes about 12 ms per image at 1-shot seed 0, excluding map restoration and evaluation, and uses no GPU.
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering\small
 \caption{Measured inference time and peak allocated GPU memory on one RTX A6000. Bold marks the lower measured value in each pair.}
 \label{tab:efficiency}
-\begin{tabular}{c@{\qquad}rr@{\qquad}rr}
+\begin{tabular}{crrrr}
 \toprule
- & \multicolumn{2}{c}{Inference (ms/image) $\downarrow$} & \multicolumn{2}{c}{Peak GPU memory (MiB) $\downarrow$}\\
+ & \multicolumn{2}{c}{Time (ms/img) $\downarrow$} & \multicolumn{2}{c}{Peak CUDA (MiB) $\downarrow$}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Shot & Official & Improved & Official & Improved\\
 \midrule
 \input{tables/efficiency}
 \end{tabular}
-\end{table*}
+\end{table}
 
 \subsection{Five difficult examples}
-Figure~\ref{fig:cases} contains five observed errors from the improved 1-shot, seed-0 run. We selected false negatives and false positives from distinct classes after prediction. Table~\ref{tab:errors} provides the image scores and thresholds.
-
-The pipe fryum mask is near an edge, where the 448 map already responds to normal surface variation. The candle defect in one of four nominally identical objects does not produce a clear response at the marked location. The fryum defect is small and the heatmap scatters its response across the object. All three final scores are below threshold, so high-resolution localization is skipped. The chewing gum and cashew inputs are normal. Their 896 heatmaps still respond to local surface and contour regions, but the false alarms come from the 448 scores.
-
-\begin{figure*}[t]
-\centering\includegraphics[width=\textwidth]{figures/course_v2_cases.pdf}
-\caption{Five difficult cases from the improved 1-shot, seed-0 run. Each column shows the input, official mask, and actual map used for evaluation. Gold boxes indicate where to look for small annotated defects. All heatmaps share a display scale. FP indicates a normal image flagged by 448 and then routed to 896. FN indicates a missed anomaly that retains its 448 map.}
-\label{fig:cases}
-\end{figure*}
-
-\begin{table*}[t]
-\centering\small
-\caption{Final image scores for Fig.~\ref{fig:cases}. An alarm occurs when the 448 image score exceeds the fixed support threshold. The map resolution records the route actually taken.}
-\label{tab:errors}
-\input{tables/difficult_cases}
-\end{table*}
+Figure~\ref{fig:cases} shows three misses and two false alarms from distinct classes in the improved 1-shot, seed-0 run. In pipe fryum, the defect lies near an edge where the 448 map responds to normal surface variation. The candle map shows little response at the marked defect, and the fryum response spreads across the object. All three scores fall below threshold. The chewing gum and cashew alarms come from the 448 scores. Their 896 maps highlight normal surface texture and contours.
 
 \section{Discussion and limitations}
 At the fixed one-shot threshold, memory updates reduce false alarms and miss more defects. The trade-off matters when reviewing a normal item and missing a defect carry different costs.
@@ -183,7 +177,7 @@ The pixel results combine the updated 448 bank and selective 896 maps. A compari
 Admitting a defective item could reduce scores for related defects in the batch. A follow-up could vary the defect rate in a separate update stream and evaluate held-out batches with the same decision policy.
 
 \section{Conclusion}
-We compared template difference, official AnomalyDINO, and a resolution-routed variant under a shared few-shot protocol on six VisA categories. The variant achieves the highest mean macro image and pixel AUROC at all four shot counts, with the largest image margin at one shot. At the fixed one-shot threshold, the bank update lowers both the false-positive rate and recall.
+The routed model achieves the highest mean macro image and pixel AUROC at all four shot counts on VisA. The largest image gain is at one shot, where the bank update lowers false alarms and recall at the fixed threshold.
 
 \clearpage
 \bibliographystyle{ieeenat_fullname}

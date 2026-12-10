@@ -54,8 +54,8 @@ def case_grid(raw, maps_root):
     split = rows(raw/'split_csv/1cls.csv')
     cases = rows(STATS/'difficult_cases.csv')
     assert len(cases)==5
-    fig, axes = plt.subplots(3, 5, figsize=(7.0, 4.35))
-    fig.subplots_adjust(left=.10, right=.997, top=.89, bottom=.025, wspace=.08, hspace=.09)
+    fig, axes = plt.subplots(3, 5, figsize=(7.0, 3.84))
+    fig.subplots_adjust(left=.10, right=.997, top=.87, bottom=.088, wspace=.08, hspace=.04)
     labels = {'pipe_fryum':'Pipe fryum','chewinggum':'Chewing gum','candle':'Candle',
               'cashew':'Cashew','fryum':'Fryum'}
     prepared = []
@@ -95,6 +95,11 @@ def case_grid(raw, maps_root):
             for j in (0, 1, 2):
                 axes[j,i].add_patch(Rectangle((x1,y1), x2-x1,y2-y1, fill=False,
                                               edgecolor='#fbbf49', linewidth=.9))
+        bounds = axes[2,i].get_position()
+        score = float(case['score'])
+        threshold = float(case['threshold'])
+        fig.text((bounds.x0+bounds.x1)/2, .037, f"{score:.3f} / {threshold:.3f}",
+                 ha='center', va='center', fontsize=10)
     for ax, label in zip(axes[:, 0], ['Input','GT mask','Heatmap']):
         bounds = ax.get_position()
         fig.text(.040,(bounds.y0+bounds.y1)/2,label,ha='center',va='center',
