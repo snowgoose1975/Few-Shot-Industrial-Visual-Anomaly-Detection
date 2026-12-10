@@ -1,0 +1,820 @@
+{
+  "selection": "uniform permutation after reserving the first 20 sorted normal train filenames",
+  "references": {
+    "candle/1/0": [
+      "0767.JPG"
+    ],
+    "candle/2/0": [
+      "0767.JPG",
+      "0587.JPG"
+    ],
+    "candle/4/0": [
+      "0767.JPG",
+      "0587.JPG",
+      "0109.JPG",
+      "0816.JPG"
+    ],
+    "candle/8/0": [
+      "0767.JPG",
+      "0587.JPG",
+      "0109.JPG",
+      "0816.JPG",
+      "0292.JPG",
+      "0131.JPG",
+      "0504.JPG",
+      "0845.JPG"
+    ],
+    "candle/1/1": [
+      "0905.JPG"
+    ],
+    "candle/2/1": [
+      "0905.JPG",
+      "0025.JPG"
+    ],
+    "candle/4/1": [
+      "0905.JPG",
+      "0025.JPG",
+      "0279.JPG",
+      "0773.JPG"
+    ],
+    "candle/8/1": [
+      "0905.JPG",
+      "0025.JPG",
+      "0279.JPG",
+      "0773.JPG",
+      "0707.JPG",
+      "0689.JPG",
+      "0907.JPG",
+      "0777.JPG"
+    ],
+    "candle/1/2": [
+      "0274.JPG"
+    ],
+    "candle/2/2": [
+      "0274.JPG",
+      "0523.JPG"
+    ],
+    "candle/4/2": [
+      "0274.JPG",
+      "0523.JPG",
+      "0940.JPG",
+      "0114.JPG"
+    ],
+    "candle/8/2": [
+      "0274.JPG",
+      "0523.JPG",
+      "0940.JPG",
+      "0114.JPG",
+      "0747.JPG",
+      "0287.JPG",
+      "0754.JPG",
+      "0907.JPG"
+    ],
+    "capsules/1/0": [
+      "239.JPG"
+    ],
+    "capsules/2/0": [
+      "239.JPG",
+      "376.JPG"
+    ],
+    "capsules/4/0": [
+      "239.JPG",
+      "376.JPG",
+      "153.JPG",
+      "464.JPG"
+    ],
+    "capsules/8/0": [
+      "239.JPG",
+      "376.JPG",
+      "153.JPG",
+      "464.JPG",
+      "419.JPG",
+      "355.JPG",
+      "285.JPG",
+      "466.JPG"
+    ],
+    "capsules/1/1": [
+      "166.JPG"
+    ],
+    "capsules/2/1": [
+      "166.JPG",
+      "281.JPG"
+    ],
+    "capsules/4/1": [
+      "166.JPG",
+      "281.JPG",
+      "200.JPG",
+      "211.JPG"
+    ],
+    "capsules/8/1": [
+      "166.JPG",
+      "281.JPG",
+      "200.JPG",
+      "211.JPG",
+      "582.JPG",
+      "430.JPG",
+      "492.JPG",
+      "296.JPG"
+    ],
+    "capsules/1/2": [
+      "118.JPG"
+    ],
+    "capsules/2/2": [
+      "118.JPG",
+      "274.JPG"
+    ],
+    "capsules/4/2": [
+      "118.JPG",
+      "274.JPG",
+      "121.JPG",
+      "586.JPG"
+    ],
+    "capsules/8/2": [
+      "118.JPG",
+      "274.JPG",
+      "121.JPG",
+      "586.JPG",
+      "098.JPG",
+      "531.JPG",
+      "489.JPG",
+      "054.JPG"
+    ],
+    "cashew/1/0": [
+      "162.JPG"
+    ],
+    "cashew/2/0": [
+      "162.JPG",
+      "409.JPG"
+    ],
+    "cashew/4/0": [
+      "162.JPG",
+      "409.JPG",
+      "366.JPG",
+      "271.JPG"
+    ],
+    "cashew/8/0": [
+      "162.JPG",
+      "409.JPG",
+      "366.JPG",
+      "271.JPG",
+      "100.JPG",
+      "081.JPG",
+      "266.JPG",
+      "290.JPG"
+    ],
+    "cashew/1/1": [
+      "212.JPG"
+    ],
+    "cashew/2/1": [
+      "212.JPG",
+      "070.JPG"
+    ],
+    "cashew/4/1": [
+      "212.JPG",
+      "070.JPG",
+      "339.JPG",
+      "317.JPG"
+    ],
+    "cashew/8/1": [
+      "212.JPG",
+      "070.JPG",
+      "339.JPG",
+      "317.JPG",
+      "498.JPG",
+      "225.JPG",
+      "421.JPG",
+      "471.JPG"
+    ],
+    "cashew/1/2": [
+      "071.JPG"
+    ],
+    "cashew/2/2": [
+      "071.JPG",
+      "408.JPG"
+    ],
+    "cashew/4/2": [
+      "071.JPG",
+      "408.JPG",
+      "430.JPG",
+      "357.JPG"
+    ],
+    "cashew/8/2": [
+      "071.JPG",
+      "408.JPG",
+      "430.JPG",
+      "357.JPG",
+      "102.JPG",
+      "110.JPG",
+      "155.JPG",
+      "044.JPG"
+    ],
+    "chewinggum/1/0": [
+      "308.JPG"
+    ],
+    "chewinggum/2/0": [
+      "308.JPG",
+      "453.JPG"
+    ],
+    "chewinggum/4/0": [
+      "308.JPG",
+      "453.JPG",
+      "279.JPG",
+      "498.JPG"
+    ],
+    "chewinggum/8/0": [
+      "308.JPG",
+      "453.JPG",
+      "279.JPG",
+      "498.JPG",
+      "409.JPG",
+      "372.JPG",
+      "427.JPG",
+      "354.JPG"
+    ],
+    "chewinggum/1/1": [
+      "223.JPG"
+    ],
+    "chewinggum/2/1": [
+      "223.JPG",
+      "390.JPG"
+    ],
+    "chewinggum/4/1": [
+      "223.JPG",
+      "390.JPG",
+      "334.JPG",
+      "451.JPG"
+    ],
+    "chewinggum/8/1": [
+      "223.JPG",
+      "390.JPG",
+      "334.JPG",
+      "451.JPG",
+      "438.JPG",
+      "492.JPG",
+      "119.JPG",
+      "312.JPG"
+    ],
+    "chewinggum/1/2": [
+      "489.JPG"
+    ],
+    "chewinggum/2/2": [
+      "489.JPG",
+      "259.JPG"
+    ],
+    "chewinggum/4/2": [
+      "489.JPG",
+      "259.JPG",
+      "055.JPG",
+      "428.JPG"
+    ],
+    "chewinggum/8/2": [
+      "489.JPG",
+      "259.JPG",
+      "055.JPG",
+      "428.JPG",
+      "425.JPG",
+      "490.JPG",
+      "176.JPG",
+      "281.JPG"
+    ],
+    "fryum/1/0": [
+      "297.JPG"
+    ],
+    "fryum/2/0": [
+      "297.JPG",
+      "447.JPG"
+    ],
+    "fryum/4/0": [
+      "297.JPG",
+      "447.JPG",
+      "373.JPG",
+      "124.JPG"
+    ],
+    "fryum/8/0": [
+      "297.JPG",
+      "447.JPG",
+      "373.JPG",
+      "124.JPG",
+      "116.JPG",
+      "440.JPG",
+      "207.JPG",
+      "424.JPG"
+    ],
+    "fryum/1/1": [
+      "195.JPG"
+    ],
+    "fryum/2/1": [
+      "195.JPG",
+      "267.JPG"
+    ],
+    "fryum/4/1": [
+      "195.JPG",
+      "267.JPG",
+      "067.JPG",
+      "079.JPG"
+    ],
+    "fryum/8/1": [
+      "195.JPG",
+      "267.JPG",
+      "067.JPG",
+      "079.JPG",
+      "396.JPG",
+      "457.JPG",
+      "374.JPG",
+      "466.JPG"
+    ],
+    "fryum/1/2": [
+      "055.JPG"
+    ],
+    "fryum/2/2": [
+      "055.JPG",
+      "363.JPG"
+    ],
+    "fryum/4/2": [
+      "055.JPG",
+      "363.JPG",
+      "203.JPG",
+      "138.JPG"
+    ],
+    "fryum/8/2": [
+      "055.JPG",
+      "363.JPG",
+      "203.JPG",
+      "138.JPG",
+      "054.JPG",
+      "442.JPG",
+      "382.JPG",
+      "238.JPG"
+    ],
+    "pipe_fryum/1/0": [
+      "399.JPG"
+    ],
+    "pipe_fryum/2/0": [
+      "399.JPG",
+      "126.JPG"
+    ],
+    "pipe_fryum/4/0": [
+      "399.JPG",
+      "126.JPG",
+      "176.JPG",
+      "238.JPG"
+    ],
+    "pipe_fryum/8/0": [
+      "399.JPG",
+      "126.JPG",
+      "176.JPG",
+      "238.JPG",
+      "190.JPG",
+      "064.JPG",
+      "248.JPG",
+      "214.JPG"
+    ],
+    "pipe_fryum/1/1": [
+      "243.JPG"
+    ],
+    "pipe_fryum/2/1": [
+      "243.JPG",
+      "161.JPG"
+    ],
+    "pipe_fryum/4/1": [
+      "243.JPG",
+      "161.JPG",
+      "223.JPG",
+      "456.JPG"
+    ],
+    "pipe_fryum/8/1": [
+      "243.JPG",
+      "161.JPG",
+      "223.JPG",
+      "456.JPG",
+      "305.JPG",
+      "174.JPG",
+      "225.JPG",
+      "062.JPG"
+    ],
+    "pipe_fryum/1/2": [
+      "237.JPG"
+    ],
+    "pipe_fryum/2/2": [
+      "237.JPG",
+      "312.JPG"
+    ],
+    "pipe_fryum/4/2": [
+      "237.JPG",
+      "312.JPG",
+      "088.JPG",
+      "051.JPG"
+    ],
+    "pipe_fryum/8/2": [
+      "237.JPG",
+      "312.JPG",
+      "088.JPG",
+      "051.JPG",
+      "240.JPG",
+      "034.JPG",
+      "029.JPG",
+      "395.JPG"
+    ]
+  },
+  "calibration": {
+    "candle": [
+      "candle/Data/Images/Normal/0000.JPG",
+      "candle/Data/Images/Normal/0001.JPG",
+      "candle/Data/Images/Normal/0002.JPG",
+      "candle/Data/Images/Normal/0003.JPG",
+      "candle/Data/Images/Normal/0004.JPG",
+      "candle/Data/Images/Normal/0005.JPG",
+      "candle/Data/Images/Normal/0006.JPG",
+      "candle/Data/Images/Normal/0007.JPG",
+      "candle/Data/Images/Normal/0008.JPG",
+      "candle/Data/Images/Normal/0009.JPG",
+      "candle/Data/Images/Normal/0010.JPG",
+      "candle/Data/Images/Normal/0012.JPG",
+      "candle/Data/Images/Normal/0014.JPG",
+      "candle/Data/Images/Normal/0015.JPG",
+      "candle/Data/Images/Normal/0017.JPG",
+      "candle/Data/Images/Normal/0018.JPG",
+      "candle/Data/Images/Normal/0019.JPG",
+      "candle/Data/Images/Normal/0020.JPG",
+      "candle/Data/Images/Normal/0021.JPG",
+      "candle/Data/Images/Normal/0022.JPG"
+    ],
+    "capsules": [
+      "capsules/Data/Images/Normal/000.JPG",
+      "capsules/Data/Images/Normal/001.JPG",
+      "capsules/Data/Images/Normal/002.JPG",
+      "capsules/Data/Images/Normal/003.JPG",
+      "capsules/Data/Images/Normal/004.JPG",
+      "capsules/Data/Images/Normal/005.JPG",
+      "capsules/Data/Images/Normal/006.JPG",
+      "capsules/Data/Images/Normal/007.JPG",
+      "capsules/Data/Images/Normal/008.JPG",
+      "capsules/Data/Images/Normal/009.JPG",
+      "capsules/Data/Images/Normal/010.JPG",
+      "capsules/Data/Images/Normal/012.JPG",
+      "capsules/Data/Images/Normal/014.JPG",
+      "capsules/Data/Images/Normal/015.JPG",
+      "capsules/Data/Images/Normal/017.JPG",
+      "capsules/Data/Images/Normal/018.JPG",
+      "capsules/Data/Images/Normal/019.JPG",
+      "capsules/Data/Images/Normal/020.JPG",
+      "capsules/Data/Images/Normal/021.JPG",
+      "capsules/Data/Images/Normal/022.JPG"
+    ],
+    "cashew": [
+      "cashew/Data/Images/Normal/000.JPG",
+      "cashew/Data/Images/Normal/001.JPG",
+      "cashew/Data/Images/Normal/002.JPG",
+      "cashew/Data/Images/Normal/003.JPG",
+      "cashew/Data/Images/Normal/004.JPG",
+      "cashew/Data/Images/Normal/005.JPG",
+      "cashew/Data/Images/Normal/007.JPG",
+      "cashew/Data/Images/Normal/008.JPG",
+      "cashew/Data/Images/Normal/009.JPG",
+      "cashew/Data/Images/Normal/010.JPG",
+      "cashew/Data/Images/Normal/011.JPG",
+      "cashew/Data/Images/Normal/014.JPG",
+      "cashew/Data/Images/Normal/015.JPG",
+      "cashew/Data/Images/Normal/016.JPG",
+      "cashew/Data/Images/Normal/017.JPG",
+      "cashew/Data/Images/Normal/018.JPG",
+      "cashew/Data/Images/Normal/019.JPG",
+      "cashew/Data/Images/Normal/020.JPG",
+      "cashew/Data/Images/Normal/021.JPG",
+      "cashew/Data/Images/Normal/022.JPG"
+    ],
+    "chewinggum": [
+      "chewinggum/Data/Images/Normal/000.JPG",
+      "chewinggum/Data/Images/Normal/001.JPG",
+      "chewinggum/Data/Images/Normal/002.JPG",
+      "chewinggum/Data/Images/Normal/003.JPG",
+      "chewinggum/Data/Images/Normal/004.JPG",
+      "chewinggum/Data/Images/Normal/005.JPG",
+      "chewinggum/Data/Images/Normal/007.JPG",
+      "chewinggum/Data/Images/Normal/008.JPG",
+      "chewinggum/Data/Images/Normal/009.JPG",
+      "chewinggum/Data/Images/Normal/010.JPG",
+      "chewinggum/Data/Images/Normal/011.JPG",
+      "chewinggum/Data/Images/Normal/014.JPG",
+      "chewinggum/Data/Images/Normal/015.JPG",
+      "chewinggum/Data/Images/Normal/016.JPG",
+      "chewinggum/Data/Images/Normal/017.JPG",
+      "chewinggum/Data/Images/Normal/018.JPG",
+      "chewinggum/Data/Images/Normal/019.JPG",
+      "chewinggum/Data/Images/Normal/020.JPG",
+      "chewinggum/Data/Images/Normal/021.JPG",
+      "chewinggum/Data/Images/Normal/022.JPG"
+    ],
+    "fryum": [
+      "fryum/Data/Images/Normal/000.JPG",
+      "fryum/Data/Images/Normal/001.JPG",
+      "fryum/Data/Images/Normal/002.JPG",
+      "fryum/Data/Images/Normal/003.JPG",
+      "fryum/Data/Images/Normal/004.JPG",
+      "fryum/Data/Images/Normal/005.JPG",
+      "fryum/Data/Images/Normal/007.JPG",
+      "fryum/Data/Images/Normal/008.JPG",
+      "fryum/Data/Images/Normal/009.JPG",
+      "fryum/Data/Images/Normal/010.JPG",
+      "fryum/Data/Images/Normal/011.JPG",
+      "fryum/Data/Images/Normal/014.JPG",
+      "fryum/Data/Images/Normal/015.JPG",
+      "fryum/Data/Images/Normal/016.JPG",
+      "fryum/Data/Images/Normal/017.JPG",
+      "fryum/Data/Images/Normal/018.JPG",
+      "fryum/Data/Images/Normal/019.JPG",
+      "fryum/Data/Images/Normal/020.JPG",
+      "fryum/Data/Images/Normal/021.JPG",
+      "fryum/Data/Images/Normal/022.JPG"
+    ],
+    "pipe_fryum": [
+      "pipe_fryum/Data/Images/Normal/000.JPG",
+      "pipe_fryum/Data/Images/Normal/001.JPG",
+      "pipe_fryum/Data/Images/Normal/002.JPG",
+      "pipe_fryum/Data/Images/Normal/003.JPG",
+      "pipe_fryum/Data/Images/Normal/004.JPG",
+      "pipe_fryum/Data/Images/Normal/005.JPG",
+      "pipe_fryum/Data/Images/Normal/007.JPG",
+      "pipe_fryum/Data/Images/Normal/008.JPG",
+      "pipe_fryum/Data/Images/Normal/009.JPG",
+      "pipe_fryum/Data/Images/Normal/010.JPG",
+      "pipe_fryum/Data/Images/Normal/011.JPG",
+      "pipe_fryum/Data/Images/Normal/014.JPG",
+      "pipe_fryum/Data/Images/Normal/015.JPG",
+      "pipe_fryum/Data/Images/Normal/016.JPG",
+      "pipe_fryum/Data/Images/Normal/017.JPG",
+      "pipe_fryum/Data/Images/Normal/018.JPG",
+      "pipe_fryum/Data/Images/Normal/019.JPG",
+      "pipe_fryum/Data/Images/Normal/020.JPG",
+      "pipe_fryum/Data/Images/Normal/021.JPG",
+      "pipe_fryum/Data/Images/Normal/022.JPG"
+    ]
+  },
+  "support_sha256": {
+    "candle/0767.JPG": "e3d0e64a92ef36d21ed54dc4ec5668670b8a85caa766bda152ae115c204b6baf",
+    "candle/0587.JPG": "544dd0b46d8f671268ea0aca2d8c5e4cce44484523efc9d7d5f5f3eef22493e6",
+    "candle/0109.JPG": "51997ae51b7d609f33030b4bd1348e028328bc54a74d82272262eb33203d2af1",
+    "candle/0816.JPG": "07fb8541c099b7ea21d896ea312ff3ef856fb8ed6a34892f42e31a26df9dc704",
+    "candle/0292.JPG": "4343c8380459a6e6133d927b6b0c9de86e24f53c0d8d9ad0960ae0f3298865fa",
+    "candle/0131.JPG": "40fb98b1647429f54045c6c95ad157f37e08df1afd91d16a63a9458b53f16aef",
+    "candle/0504.JPG": "5894f5a5cb42e90aa56df8e6d2d06b239683bd3804ef1da38784b89882b47758",
+    "candle/0845.JPG": "dd77e28b53298e76ee25d2a3ddcb51fbec488eed209c4a7aae90bf5ae4c4cee3",
+    "candle/0905.JPG": "967bbe8eaef7155d26a859afabf1ce3ba934eef20f6a5c5311311857ee01e258",
+    "candle/0025.JPG": "52df530fade3fd123c0eccc92d7a39b99de338ac122e07b017285056c24bedc3",
+    "candle/0279.JPG": "1a7acde61eeb377a2e1f193db003950c9b69ee8a9b4bec69081ac8c8cf30b502",
+    "candle/0773.JPG": "ebd058dbc115c220a553657495d69079db0994d55452e0ad48ea1ad9439f2769",
+    "candle/0707.JPG": "0260cff99a3788fce0e51ca0ef7e5fb49bda5b2c698906541e585adad22bc80f",
+    "candle/0689.JPG": "d25e20a7d7f2d8a8d5a2e27de3e27b55cc02c724ec5c9967154ad2df3f3434e8",
+    "candle/0907.JPG": "799b86548e7e99f04bcb518220b99e0c991699edca2ed43a4840f950df7559a5",
+    "candle/0777.JPG": "04bf06941c70123be9660d57eca99ed6193e43ed7f511da0f5217e9a83ad92a4",
+    "candle/0274.JPG": "b2aa0e473bdeb69d0c9282bbaaa4313c89bdbe8ad34c206d328f9cb1c740671e",
+    "candle/0523.JPG": "eb8d1f1171fb42c3dc5f27188b2b0bc2fc204676a690fabf55f5d54398a2a329",
+    "candle/0940.JPG": "4a57ba9d5835059ef7e84dd71d6e346015e5535aa608ce1f682be57bcd5af3b6",
+    "candle/0114.JPG": "2225a283159365ca69a117851daf00e99a2c862fe0f9b5443e8da2abf676f2ad",
+    "candle/0747.JPG": "4db6d796a665818f9587bb83c0c1bfe79a76b0b8e3062ea3f8c739a1d5ad4dec",
+    "candle/0287.JPG": "58633c806c202ed41131abb5f6098695ab6b8c8010b89791b8d755530eb0b55c",
+    "candle/0754.JPG": "dc8d12cca37ba048e97dc1299a63688fd630f30435326a303d74fe6ab84ea089",
+    "capsules/239.JPG": "1c3f7e18a7bcca2c19452daf42d6987efe04670c9b9b2c8cca6be5b836619ce3",
+    "capsules/376.JPG": "2d94abd58ed1bbeca8fdec682cb22f11c2fe893dd89f1059faacbd3c379f0e91",
+    "capsules/153.JPG": "dd5553bf3cffe5176e76bccb58a82a43eace4a40ef817c27b2efa6c72aac4ea0",
+    "capsules/464.JPG": "4a0d070a68bcc418c8e8b3c2ccc4229bd3bf92e257cc1c00676aae2f4d16c4d9",
+    "capsules/419.JPG": "99322c312f91cdbeeba643c1f392e4fb84ec9766d9921c48ff2c67ae8c7bbd6d",
+    "capsules/355.JPG": "5c1574e49f79f4ffabad5ab09a4ff9ce8e301c716de25d6cdb545a84ac86d7dd",
+    "capsules/285.JPG": "5255bb1e49fe392068986af8250b704da75dab0658e406f92e1d8117368496a1",
+    "capsules/466.JPG": "a1561eadb4e8d05116a1f0fd5969eb20a94078bbc291f0ee57dab07e8d96ba9f",
+    "capsules/166.JPG": "f07b744c5be3bf249d496cf30bbf29b94cb84fa9c9efd4cbe9c7679c9175576d",
+    "capsules/281.JPG": "5091772dacf1d6c302cd28cbe60246e7426843deed5588c2643336436d19e754",
+    "capsules/200.JPG": "5ad8ab2c9854254d42c4482486e0a5f947f58961776943a15ba8b69254f9f70c",
+    "capsules/211.JPG": "3f296266eb3f479ceb8717f89b726881d1070d49d3bcf7fcb059c9f0d3bc6555",
+    "capsules/582.JPG": "f225737fffcc6b4de6b323fd335d65ffececd6ee9f28a99a1d95ce86a6a6798d",
+    "capsules/430.JPG": "8c824f50be98098e4dc3df2449186ce1f45a6a471d15e623199e6e66e820c7ed",
+    "capsules/492.JPG": "9968ada0a90bce9dbac839150f995c755fc679e8b6523bda5fc2ece2f7839b64",
+    "capsules/296.JPG": "3300037bf69d26ff1637683e4fb756f85291d7ecd3ac5139c80b35e899dd66c3",
+    "capsules/118.JPG": "8695ac5977766992d5825c597a6fb7a952e39b73907cd780c4d19520d991a174",
+    "capsules/274.JPG": "b56aff6ed92f1136f05c05d67846d5124a0684ef3d61a1610e192559bb11e970",
+    "capsules/121.JPG": "0abf6e81f08ee54595269c3588177e5718213e55f4e347e36e9da3b4c21a166f",
+    "capsules/586.JPG": "ae85f6f2170ee21a014862d01f971693e30d82b8f02eec8bb8d7088043a24c38",
+    "capsules/098.JPG": "937466535cca23e72261eae9da98faa3ad6c2bef3f4d78ac3f3355852f7e20d3",
+    "capsules/531.JPG": "97ade6f37678c1ce9590e118fa0854299d07144223cd02b559430ba27d2c1aa2",
+    "capsules/489.JPG": "a6d150f53967cb7fa6012c1cb35c1217b726475ad02b6c3ac98a86025c81c34f",
+    "capsules/054.JPG": "de0d971c57ac11d38e57af270a4eec812ba4d8d35a26257da889cb1023685faf",
+    "cashew/162.JPG": "c70369d26c206b3d1650b5d3158ef56e965577db36bec97a596dbf7961c16386",
+    "cashew/409.JPG": "c2cfc7926a236de43710c4ede6bd08be91f257bf7986477cfa95e4399837be67",
+    "cashew/366.JPG": "046c8c9ac701a6e03d1d652422c3ad7e8df908e6a4cb9e3cac58c207f9a669ea",
+    "cashew/271.JPG": "ecffb5d1d865eb3b1600bf8f47e4668dc834c28da49a83c0097c7ae14373572f",
+    "cashew/100.JPG": "1bdcff1e23514bd0decb8ededb642c9e393670b50fdf1972517e1ddfbc17eaf3",
+    "cashew/081.JPG": "ef2bb957afafc581c3d0b5cd246481e02e36e255834fca522c261f5fd1ae92a7",
+    "cashew/266.JPG": "6bd4a884b90d00ec0d4e7c9dd87f9bd17c9765c4ae42404c51c043540bce93ad",
+    "cashew/290.JPG": "1d3f0a70fc969847d161c06f978e1dc137b2055275a214f603c41f5a6fb306f8",
+    "cashew/212.JPG": "f0152da57c12da8ca7fd88e1e187ffe43b0282a4ed6e0a159f44f9919982fdea",
+    "cashew/070.JPG": "e13e3c9fd9c18a08ae0736405a72afa0aff47a246575cbb8d8ea69b6c524c843",
+    "cashew/339.JPG": "6224f6888cd90f26e0b9aca12c3ef52a03136a1d14c9fd77c3a5eb5fd7bfece9",
+    "cashew/317.JPG": "1f0e4a737a54521d39afcb2f74736dfe54d1b43b4d986280c733e34b23013d88",
+    "cashew/498.JPG": "1bc75e071ac2a3a9befbe98ac6b7b22c44ba30bc1667cfd58fd7edd6b9cf5bf6",
+    "cashew/225.JPG": "f65900cb7764d4decd7b14f132c609b927da9a8e25518b890760d46e749b6d62",
+    "cashew/421.JPG": "0515f7437329223a94fe658a62d76a07b3ea477866c3e41e109e1aa6d6f7ff69",
+    "cashew/471.JPG": "1fdb39933adc0e13639d318fc4e9bca4e09dc3e7a6d1f1b79dc3bd477aa1711c",
+    "cashew/071.JPG": "572e56ae27fd6d8be6fd0de3be3f0f06caddc279abdd799bc8cc7d38000337a9",
+    "cashew/408.JPG": "01b0b89e85b1fffc98e63f51e597c11432881eefa39146c24a31c2b2c6288650",
+    "cashew/430.JPG": "263f1cd5a29cc93fca4415869296f415da81a07d1b8be6b5b8ef97f32f7bdeb4",
+    "cashew/357.JPG": "abd243c7123d23e4e5d39b6357c2c1117c1d137a75da98ec64a93a42d1b2b68b",
+    "cashew/102.JPG": "363f036e7c18be7b1d2c43e15ce4d1dfa311d7e715042b1d0ab71dd151a7fbb2",
+    "cashew/110.JPG": "bab01f15d9862c7c1e952965dc522260feb5dd3807089c93edde9388710572a4",
+    "cashew/155.JPG": "c34e1fdb76bba2b0ff7abb4a72999b60f9f4490f0781149bdfcbc89fed0ead0d",
+    "cashew/044.JPG": "84a2635709e0ec218ad6760f926a074b575aef02bd72e26c3bcc3f4c74ba6463",
+    "chewinggum/308.JPG": "50b339591111ff9afc124952ca62980f30062a2a55195b7db5dc8b2324797997",
+    "chewinggum/453.JPG": "e15b4aa88677b833b0f824d4a1276f817ba37d189ba1807832153338a08502f2",
+    "chewinggum/279.JPG": "78e87139f766adc90944d96891cdbd7ecf394fd7ee00c969cdabf5092b5efea3",
+    "chewinggum/498.JPG": "c420864b4aec980763f06a830ced6a0fc8cd2f0851cebafef2b7207225bd4c8d",
+    "chewinggum/409.JPG": "6b031ae99b846a83df0eb66f7a90bc5f6164642cff529ffb19889921b44d58eb",
+    "chewinggum/372.JPG": "96498b577408b03c94d9d5b7518c14f9850051e8de62b47b88b5de968dcbc31e",
+    "chewinggum/427.JPG": "a4a2a0b5918e9ca4f8e95c3bec9aab9898a713cee954d802f19e7eb1c5d85759",
+    "chewinggum/354.JPG": "f181e37410e4eeeaef0495e5fff81ada86a3463ba36e7b1c05ec8ede01a59772",
+    "chewinggum/223.JPG": "26906e8020b4bb83e1a3488b1adda14011476ad735e95881bf5c84fcfd778504",
+    "chewinggum/390.JPG": "e4063b05ce9a1cb54b0f51d55750637a4a13ff1a5d9b8009a10c2e94ef568fd3",
+    "chewinggum/334.JPG": "0257787f437a35871aa9e12df7fe19535d89e5bdebfd1b3cc54a8f72ede04308",
+    "chewinggum/451.JPG": "c90bd6b5c0916eb7e1cc0ef11e0a19715b49652eae70ca22e592b4b80eac7687",
+    "chewinggum/438.JPG": "03c187a16cecb735935d0de3cfdc8b2befac5a09be655693150c3a29809cfb33",
+    "chewinggum/492.JPG": "ecea45c25b591440ebe38d370dee119dd16cfab352f818292da5607e53983a12",
+    "chewinggum/119.JPG": "0a2d0a4eaf9968dcc1f30750f4e83958e05abbedeabfa8a6d9d64c6282f9c90b",
+    "chewinggum/312.JPG": "1be57a4abf1602526740ceb0e142127289ea82736eaa7afff6b6a39e199d9474",
+    "chewinggum/489.JPG": "34bedeba82beda1d8df85c7b14d200c50283c8c55c6a7b0ad86a7da03f541823",
+    "chewinggum/259.JPG": "f4b2c133ff80369c381c5c93419663e2d46a520f7719c66d1867c2a23cf43fba",
+    "chewinggum/055.JPG": "211c98e678d3756b1b75874c2fb4944387fe6e852df4a45a660e423dedcb4062",
+    "chewinggum/428.JPG": "901c00461f72d129091fc8bd89117ce321543957496e2c00694b8e7b8a3f7a61",
+    "chewinggum/425.JPG": "1ab407b3ecf22d90930279b06c5e83784de4bfa538d16557c67977e103ae1187",
+    "chewinggum/490.JPG": "fb4924b680a4d808db6fd1abf4a5a0ba01da0c5d7757ce3e8edce254c0b3bb87",
+    "chewinggum/176.JPG": "9957c81cff1d54bd6c8e4521ba4541da2fb5cb955ca682b9e09493414d58cb65",
+    "chewinggum/281.JPG": "b91abc26d57d5075211bc73a13942417b2378f3a83d3aaa2d32197e925a242b3",
+    "fryum/297.JPG": "44e2c69eba4da133279e36c204f6c41c63988fdf1ebba6f84f5c06444e1f05a0",
+    "fryum/447.JPG": "5f788efa848d0a3cdd2c9832d35d709d5696e06c0c318ae755a3d5a465cf0e14",
+    "fryum/373.JPG": "5cb390f54363f1f2aabd8ee71b955a267c3fe173f49cd16883dde0165cbcf966",
+    "fryum/124.JPG": "93afd9d0f64d62202880dfb00bad8c258134eccbcafd0462765cb6e9a654997e",
+    "fryum/116.JPG": "7e2f9f2df52265d22ab537b0224c88d5d551e2c032c1461e3ab8f67c1d140c48",
+    "fryum/440.JPG": "3b544dfc695d4e9cfa734146f0c55dcffd59b24ca8fbdb11bca5332c7aac835c",
+    "fryum/207.JPG": "0216edaa3a5ee66024c6470f7324fd467bf52e934ac0274bc54431e2b33b07b3",
+    "fryum/424.JPG": "68890419de33c4160b638d015437bb9c85b2325ec6802c0ae38e85819aa7da79",
+    "fryum/195.JPG": "255e5803fe8117f933ebaa945e11c522a0b1b53290b9c69152dd5a7305a766b9",
+    "fryum/267.JPG": "78f3623fd5de1244604964e38463fe4be65e9dcfe1564caa65515eb5ae67d696",
+    "fryum/067.JPG": "5bdadacab09cfef5eadbf99b2506ba572c51667b4b221f48ec4ab4713d7aa63c",
+    "fryum/079.JPG": "cebb8d717d89a8647324a5e554e12c9e7399d17ea4230c1a09637776a32530cf",
+    "fryum/396.JPG": "0c4d5a6f3ccc2966d07375c61eedcf0b8f9d7805764d019129241449914d9435",
+    "fryum/457.JPG": "9583a8129d9a6d146cb412d850f086e082ba3f5c0f44f3a2326aaed4ecb5f35d",
+    "fryum/374.JPG": "b8320fdf2a714b6fdc7152dfba44b35b4fefd941b7bfffbcdafb21096a0082ce",
+    "fryum/466.JPG": "ae4a6054fef1ef3f237d3b988f6b9608ed8804af6c4e2fa811cb31fc375c3bf3",
+    "fryum/055.JPG": "4f55af8a5a133cc9eb3c3c37ab7537928d67c52cd135e72d132a13b03fdc63dd",
+    "fryum/363.JPG": "bd3ef482caecd06442a3741e0189b0cf35b4eea723471dc7836a206fad4e0f6c",
+    "fryum/203.JPG": "e9336accd651f6622d6d823eef75db8e8c0448c9cf6dc3226842a209e403360e",
+    "fryum/138.JPG": "512852e05d9500ed542e82e51a93eeace89a25470c05a0040dcbfd27745f040d",
+    "fryum/054.JPG": "466879378e8fdabddf35ea476a921cbbdd1484d83e87483f9c8f6aa39923946f",
+    "fryum/442.JPG": "4212ca6f26329f13feb824334129f024a2fbb1369959d61a9b6d0e9995a3f830",
+    "fryum/382.JPG": "4fbea2c834a722395ae5fa7398e35b57ade700549cbb794303e107d5c69c47a1",
+    "fryum/238.JPG": "48735d54f6720d34bb4bf0e68c725d71d316b7e56edb17e842c022db11b0856c",
+    "pipe_fryum/399.JPG": "2fb50c111dcf09c98de4bfdcb455dbfa3b8d0d5d2104d1b3d334c73508df8c70",
+    "pipe_fryum/126.JPG": "6ba386d7b9f101c1fc381e3ad205f2ffd717a50d1a764fa497adb74118e6c884",
+    "pipe_fryum/176.JPG": "5f6b096ea24c779b91655e45cbb98e5fef437f9014f171373eb6bcbd90931830",
+    "pipe_fryum/238.JPG": "5cdf3d2d43f68e6f9991e02587505dff054caec24a9bba7857b45bc68d959b91",
+    "pipe_fryum/190.JPG": "4ed28e2d2c7f4b854ed8634c5ff41aa870a0bdca4349b8bd8e9f0a54b270f951",
+    "pipe_fryum/064.JPG": "197324ea8557c279af9fccd9fee7cb9bb69d10a4a57edf53a509cf424555e3a8",
+    "pipe_fryum/248.JPG": "7ad707becf4fcd7ef13ca499c5c560ada2e5c7b84ae4e9097041548386b0a294",
+    "pipe_fryum/214.JPG": "4acbaa4fc8fc44bf36f17c6535f8f29879e963d2b2fd164a0a50e9a1f4362cd6",
+    "pipe_fryum/243.JPG": "75400d95521d740ace2dd77bed50b81e693b0a0fd013cdfedf5a7733ae6b7dc2",
+    "pipe_fryum/161.JPG": "f30af73eb7ce5876f4a27526fe8a8ef1142232350167b026b1346878c557cd45",
+    "pipe_fryum/223.JPG": "de1b5fcdf7be0b8463924e66fe4ef162c0f386f65266834d152022a602c179e6",
+    "pipe_fryum/456.JPG": "636e9f5eb57e8775f7fb25e10a6fc7af17e69695fe2478182c2a415aaa97ae5b",
+    "pipe_fryum/305.JPG": "13d24c4ead1ad5f159f0b88206e8309646481b9b2d266619c97fb65817698454",
+    "pipe_fryum/174.JPG": "558b0729ac59f4850e7e1ca7cb68e291383c02452884079b06af04a6110202e0",
+    "pipe_fryum/225.JPG": "cb5ad8b62e5c961977d464a808fcb8c779ce811a500e05ded977af0605a11d4f",
+    "pipe_fryum/062.JPG": "f026be705c07067cb356bc9be11ba50a6f356edca4aee151f05cc5d815135f41",
+    "pipe_fryum/237.JPG": "d4b8db0f7e54c1cc9e3f496ab109b321903bacf35617938a308f0031f0fa64ce",
+    "pipe_fryum/312.JPG": "1191308f7637b68d3b3f6705fc5287dee5a40ce2b529cbe4d4b89600b9c9ed09",
+    "pipe_fryum/088.JPG": "5a0f2843c23f9113c3ccb7d0f21f31f2583154444d74568b20ba20f9dccd0b68",
+    "pipe_fryum/051.JPG": "95519ccea2ea23151a2483684c5fc9a86dd899a1729f7f7d2a74a5c415d06444",
+    "pipe_fryum/240.JPG": "40ee15f5ebfc20af2e739db0ceafd12469221302742f5cf8150b5d1576640ed3",
+    "pipe_fryum/034.JPG": "9d2ba29e936135dad5270dbf127d5a0706cfaee753983d041be9c141b6ecfd17",
+    "pipe_fryum/029.JPG": "2df65e1237d1374c5365aeb73c2d684acf447a67a5aed693a53df73a2b3a916c",
+    "pipe_fryum/395.JPG": "bd9500f6b1dd7985accb8519572d314786000c1944883465874391ee5c34bd00"
+  },
+  "calibration_sha256": {
+    "candle/Data/Images/Normal/0000.JPG": "223a16caac5a91232f7c52552dea5c7c7f096ef882e626c5908b4539a43dc131",
+    "candle/Data/Images/Normal/0001.JPG": "a66f78603f51039dfbedcdf8c77aa6011851c7f5d13c56f198c3ca6852b41e79",
+    "candle/Data/Images/Normal/0002.JPG": "121d75c652405a05c55ae78231655d9648a7fa61aa464c78cc66e3bfcf74b36c",
+    "candle/Data/Images/Normal/0003.JPG": "a554c2488d79de720fb0f809aaf03c24a448041ecf0b4f8a402ba5af3aa20671",
+    "candle/Data/Images/Normal/0004.JPG": "414999c9dee850f869bb12e67ae563097c81f876c73cfce038818234a975936a",
+    "candle/Data/Images/Normal/0005.JPG": "748e16e5dad13580306d4369c3e40077c224c97a38e8ca12eccf43fe3fac6e0f",
+    "candle/Data/Images/Normal/0006.JPG": "35b5dad76c75c44ae23c00f8357754cd0cae2fce26083d006224edd6ab9e4daf",
+    "candle/Data/Images/Normal/0007.JPG": "0ca667ef58a880e337d4038860c2209e09598d2fb9f48061b9bc8d1dcd1d2354",
+    "candle/Data/Images/Normal/0008.JPG": "ad62f9699972e66d485d84473838e1a6954d95ea031a93667258f8e17f9f4610",
+    "candle/Data/Images/Normal/0009.JPG": "13b249855ca0f65e10c0b03ee80b09b92a1597bfbaa3399c921432fa36000787",
+    "candle/Data/Images/Normal/0010.JPG": "aa0a9d8afda2ccdb43a42cb09436ed94a09282a187859089174cc9bdef92c6ba",
+    "candle/Data/Images/Normal/0012.JPG": "522cb612842148fd315ed74172fbcb22c0e85a3008f17c80830fb2d67ac8ca23",
+    "candle/Data/Images/Normal/0014.JPG": "28fb5cd437dfc00c03dcd43de4755248b7f571907f3217a383471871f05f8ae5",
+    "candle/Data/Images/Normal/0015.JPG": "d197b3daaafe6a6b7f6cbf97c88fc5fd25f2b83e9385df593f44fe1d639b32dd",
+    "candle/Data/Images/Normal/0017.JPG": "c82cd1f891875b9a5242bf0ea5db6d91f28a972fa5499d68824fef179d5e0676",
+    "candle/Data/Images/Normal/0018.JPG": "f0cd7046469bbf86522fe27f44a1e927b40c474b71fb94561317e7c76fbd22ed",
+    "candle/Data/Images/Normal/0019.JPG": "85c351c32112a7e0cef5193ca15994b682e9700558275ffe5a7f48b9887be881",
+    "candle/Data/Images/Normal/0020.JPG": "40f367e5850fc50fc28acbbd0a4be456bd5ac09a98c80316f2abbe8bfd569078",
+    "candle/Data/Images/Normal/0021.JPG": "19c0fdbd70b103fb792bd2db91b3280d40dfc9803eb8a6f2ddf6361b8ec7cc78",
+    "candle/Data/Images/Normal/0022.JPG": "50d1b12621393f593a1c21534279bc20483268f0da96aff59477592a265fd486",
+    "capsules/Data/Images/Normal/000.JPG": "c5ffa21822a8759621e81deedfcbd94cfae213667044f995fbaa6d9affbc1a4f",
+    "capsules/Data/Images/Normal/001.JPG": "ba77cac2241a9841e7f594f0123a2ce0dcce4a6b7801ec0ba506eeee38378b11",
+    "capsules/Data/Images/Normal/002.JPG": "ad0b00938033e17c0deba7957d8b93859f5944737c547cf48f2d56fe3d463a55",
+    "capsules/Data/Images/Normal/003.JPG": "dee36cdfe7e1474a85fe036dba49b8eecf748b9f00057237d49356420156e31b",
+    "capsules/Data/Images/Normal/004.JPG": "f3e7bac619c7f74c7ddf855d58f12124d172a4eb92f9a02c07e65be867ec3b86",
+    "capsules/Data/Images/Normal/005.JPG": "4acc7c46994cfbc6e774d9f4f926091cb64afbbed02d7b527ab5047b61737208",
+    "capsules/Data/Images/Normal/006.JPG": "a09d1a46983ae08c643032541d2afe450f8760c7f5bcf160a437fb87308af4e1",
+    "capsules/Data/Images/Normal/007.JPG": "b2f5d192b8403d36254589667a827279b744112f33bb84ecf53994cf2bf2854d",
+    "capsules/Data/Images/Normal/008.JPG": "eabb455442b61d5da1f7b56364e42c297dca2c4a395452a4aeb3136c5d974536",
+    "capsules/Data/Images/Normal/009.JPG": "d47091571e92e339210ea0beb5475722bb5b0ebdf4bc5196aedcde3e9c0befcb",
+    "capsules/Data/Images/Normal/010.JPG": "5ae49ec10700939c8c36c109785022f1242e8cbf94fe3dd57a1f5cbbeb722ece",
+    "capsules/Data/Images/Normal/012.JPG": "31e990f5be88b7aca7768f83919747c52e16729557190ef2ca0ae4488a0625e6",
+    "capsules/Data/Images/Normal/014.JPG": "dca033753d7bb9f675d986401e37c08c94f98f0656fec807a06b7992d4ee1303",
+    "capsules/Data/Images/Normal/015.JPG": "85b862cdd0ec2dc1ed0fcac3a91248cb10fb6d0904920677590dce7cfd74313c",
+    "capsules/Data/Images/Normal/017.JPG": "8ef631eaf292745bc7090b9afe87b5032ac71c3723c1a002e66e8118ac70f646",
+    "capsules/Data/Images/Normal/018.JPG": "7504b94f951e344dc556b68081a7d0424940851342e1ce743733793f41b9748d",
+    "capsules/Data/Images/Normal/019.JPG": "7ee04cb99ef7303f2bc0ef62b7a737a886edafaf6754bcb568fc03b620fce438",
+    "capsules/Data/Images/Normal/020.JPG": "6d3378f1a8a6bd00b4650170ce880409f3d25240ba491519042dd2842679acb2",
+    "capsules/Data/Images/Normal/021.JPG": "c18b7433e96998ba2d2a454d85d385eae4bc89a9e96ba1dec4c6bfc82bf89430",
+    "capsules/Data/Images/Normal/022.JPG": "4cbcd8aef568fa99bad51961d4bb4e8cc557a69ad227170996ccc5fe8cd7be8d",
+    "cashew/Data/Images/Normal/000.JPG": "5de461535f04175ac89dde90c4d662894aec6eef8ba946b6bc521ddeb5bdf885",
+    "cashew/Data/Images/Normal/001.JPG": "0596f2c24a07aba9da0483afa5f8f467961d0df5ed3c58629fcb65f54c716c98",
+    "cashew/Data/Images/Normal/002.JPG": "538f350d15b89c2e524b47d8c899c86bad560bd8464be4dc7e8cc8153d9867bd",
+    "cashew/Data/Images/Normal/003.JPG": "acaed5e531906769a3757c5d986f992451b13553e301e292144e5d42d35cea02",
+    "cashew/Data/Images/Normal/004.JPG": "bc0aed5d1194d67b829387ae4f398f5e06b7a2cb32e1743712759e07694c0d54",
+    "cashew/Data/Images/Normal/005.JPG": "8633a9de73fee6fd6b0892d14113d41a5c0ead50db2ddc1d1e4dfa7842dbbd49",
+    "cashew/Data/Images/Normal/007.JPG": "68355cb714b61ceb99fc82cad65dac81b85763754254c53523bbece557086968",
+    "cashew/Data/Images/Normal/008.JPG": "101f3a2d06aa931554e1b3a795422f741a165661a09a9612d2b416466db7f786",
+    "cashew/Data/Images/Normal/009.JPG": "50543f94eb2ebd2dfa7e967dd881bccdd580672ffd533b987d93f3a671cabdc5",
+    "cashew/Data/Images/Normal/010.JPG": "3e055710f70e552841f8c1ab64a9efc543dc6645329c3bda508ef3aa27109124",
+    "cashew/Data/Images/Normal/011.JPG": "9d27b1469b8597ff830a80cb8a7ee73d17d25cccd1c81323bbc63ea382101e06",
+    "cashew/Data/Images/Normal/014.JPG": "9fbfede19557c49d764994c7faae927e6ccba0953310b3b7ae37528e138b8940",
+    "cashew/Data/Images/Normal/015.JPG": "e7e161f4c5963aed8be5ec3886d7815fb419cc940826b08d93fbbb438beb02c2",
+    "cashew/Data/Images/Normal/016.JPG": "063be75b9cefab9b47b96a074a8aa854ba70373605e5e2045bfb85f1889de481",
+    "cashew/Data/Images/Normal/017.JPG": "e299a679fed5ca5bc395a5703b560d78e7438e94ae99810edfa2f7ee5d985abb",
+    "cashew/Data/Images/Normal/018.JPG": "de2012565b889b1a1294d122e7cd85f9aabe24c7d634a680055d210cae5b7800",
+    "cashew/Data/Images/Normal/019.JPG": "1f5ff611b17664b306e1497c67a8bfaff83b13dd9a63464d57975e6d65fe1686",
+    "cashew/Data/Images/Normal/020.JPG": "c01505bca8675c1913d34b825762f231afe3722ed62f70e17524e8badd7d45a6",
+    "cashew/Data/Images/Normal/021.JPG": "a3b47756f6758edf093689a9935d3fd7c5fa0e081ff950df95b717a452795e35",
+    "cashew/Data/Images/Normal/022.JPG": "45b9b8f4083d32db49ec8d6bf819f322e81a9d1b99958b2b5db77fee2cfbd687",
+    "chewinggum/Data/Images/Normal/000.JPG": "d6d40b52237586bf27e20bc9299600379b5fc9ad483d4f6a03f532af4b37cd10",
+    "chewinggum/Data/Images/Normal/001.JPG": "a63cc5d3f3067cedfb6fc1b8a9cdd5522e092807c46147ccede2018b08cbc9c0",
+    "chewinggum/Data/Images/Normal/002.JPG": "e6c498be5da896e8b10b8c3c4d4bbdd199995f02061d8b198a733129da18f666",
+    "chewinggum/Data/Images/Normal/003.JPG": "bf8fa3cca6331ff2bfd64101ab0f612c063d7096865fcd60e059c150d61e5250",
+    "chewinggum/Data/Images/Normal/004.JPG": "293cf2d646f7292abe2697b4a9be9cef6ddcd32647cfdd6904028b8d0aa5c19a",
+    "chewinggum/Data/Images/Normal/005.JPG": "d313fceda86ae34f0d39abcfd23ebb37b8f234387688da0f65b8eb231b6437ed",
+    "chewinggum/Data/Images/Normal/007.JPG": "37664013d1f475dacd444672a020dd7f6398f848d6e887fe9a43a1a5415517f7",
+    "chewinggum/Data/Images/Normal/008.JPG": "4f6d29c6917701f82c2eb6008b8d8dcbdc7bd4ee79b8fc9aceaab0e7288ad003",
+    "chewinggum/Data/Images/Normal/009.JPG": "ffcf9b4774775b4d5742f3d59d24858932c1058ead60f826ff0d8b5967a3e246",
+    "chewinggum/Data/Images/Normal/010.JPG": "fc0be48e0f0d95dc5bca0375f5f52fc7c5be280813c05793562231f29e91228c",
+    "chewinggum/Data/Images/Normal/011.JPG": "9708182c32273b90d7bfdadf8ba8088dc394fcd785cf8beed81f5f4a6896c8d3",
+    "chewinggum/Data/Images/Normal/014.JPG": "274c4e5c577cc95c1314e9fdefeab8479e96b21b623e644ad1de440fcdd81061",
+    "chewinggum/Data/Images/Normal/015.JPG": "253e91dc2084ac6a20a5d6879d9ce4b71677468eeaef155df0d7dc0ee322dbfd",
+    "chewinggum/Data/Images/Normal/016.JPG": "418ff474d10e2a862b6a89f70d1ade6afa352ebfb30dcf0d199ee5a09d4ea9fb",
+    "chewinggum/Data/Images/Normal/017.JPG": "28e829fd6cadeddb16211a645349933a4f2b845ab1e4ba39c03beec4af546873",
+    "chewinggum/Data/Images/Normal/018.JPG": "be7f360f962403e68b2470ccb78f34f5ca744df193312edc833a0cc03a73f470",
+    "chewinggum/Data/Images/Normal/019.JPG": "aa298d315cd4243d9540af3f1ea4d9dc33cf75d6f782b2696242dd536c6dbcac",
+    "chewinggum/Data/Images/Normal/020.JPG": "cd2c09771c86926b57d2f148bd966597aeb9881651326fa20f47184727670788",
+    "chewinggum/Data/Images/Normal/021.JPG": "12ca72e880ca6981c7d0a567bfd4ee4b4deba30fb0378994f9b2a2c857b899fe",
+    "chewinggum/Data/Images/Normal/022.JPG": "cbf50724ee607c8c6ff632a6b8606aa26337781cbe71f7c59e0fbc196f7e65e2",
+    "fryum/Data/Images/Normal/000.JPG": "e75b22f67206f2ec4951bc701def13e62fe58cbd768cdc6d9e335a7a7dc51c35",
+    "fryum/Data/Images/Normal/001.JPG": "db8c5161667fad672a900f9720ab101f91bbaf813e7bbe0a2d9e39806f98cb4e",
+    "fryum/Data/Images/Normal/002.JPG": "0ac8a8dafbd607c42130c0f2edc27d30b0bcd7e7674bb10f8003c30e52ef0eff",
+    "fryum/Data/Images/Normal/003.JPG": "1cb6417647c8830da9d18f469ddb37fb6f29ced9ed6c09a03f90780583731bff",
+    "fryum/Data/Images/Normal/004.JPG": "e39301c8d875d8e2f74dcd0cd3f3032656942640587260231917347f92d55566",
+    "fryum/Data/Images/Normal/005.JPG": "19294ded34b72293913a939244cc3cf3024cec3aa7489c5feddaa6e05037ef00",
+    "fryum/Data/Images/Normal/007.JPG": "a54e6da817931eb50e6200cdbeb81ddb41363ee9ff8681dff3e5925f3d4d4740",
+    "fryum/Data/Images/Normal/008.JPG": "3ad1f6d45cdde79f598f46420d608a19f2358ab97d6e18b07103257c20157dfa",
+    "fryum/Data/Images/Normal/009.JPG": "f021585e5e8a9f683af291fdf7d0395d7a68212a483306adaaaee7cbd846bcf7",
+    "fryum/Data/Images/Normal/010.JPG": "00772ea832178b01ed94b2af98e9b0e0423226d2c654e4ce57f9bb752f443ead",
+    "fryum/Data/Images/Normal/011.JPG": "94f3c2c9bb77fa5672fc9a7587d466f880ac9f4168858063fd4f37137c9fa137",
+    "fryum/Data/Images/Normal/014.JPG": "a26025f4c4befb0f10395ecf5b53dd2bdcc3a333b6e0d107ff7a9e52f62d8e41",
+    "fryum/Data/Images/Normal/015.JPG": "b85c01693454dbe1f7b5e39de68f93313f9b89a71ed617abf9a33d12c3bb335d",
+    "fryum/Data/Images/Normal/016.JPG": "b3c3892be523c1e7eec4816caff60f0dcedfc9c973a41745ebe12ba5503cbf77",
+    "fryum/Data/Images/Normal/017.JPG": "3ffd7a64ab15e87c4e39103296900aaf5baf8684a0641880271e1b7000877e05",
+    "fryum/Data/Images/Normal/018.JPG": "2443fe812646b8a5621eeafa3bb67a6ac2d6f6c0494d9cd56a77936c15b56c55",
+    "fryum/Data/Images/Normal/019.JPG": "d24a1fa945f61f6992ab7906fd04629f86110a9f6a47c837a7edf48f665b8411",
+    "fryum/Data/Images/Normal/020.JPG": "ca9ca86c29489c7fceba1fe9e11e181699da1fac3ec11319f367d92f3038a41c",
+    "fryum/Data/Images/Normal/021.JPG": "d7afcd20c1cb22e11c477b36b8bcc5f07ffdce79c866ea97d5642db3b680a7d8",
+    "fryum/Data/Images/Normal/022.JPG": "2a9466b4425786e848511ac4c57ed599dea971b5d9a95819605b168ad77d1fa8",
+    "pipe_fryum/Data/Images/Normal/000.JPG": "8a768088f093062a789733a74040bc04c722cef86c78a847ab52327b73f671c9",
+    "pipe_fryum/Data/Images/Normal/001.JPG": "835bf381eb35b424c9fc07adf6632ce7a44aa0aead250f3a70c3cd0ed5c55329",
+    "pipe_fryum/Data/Images/Normal/002.JPG": "33545fff532a2e3687db1b5ade41d69b8d4fd3a6ae155c67d6f03cbcde65303f",
+    "pipe_fryum/Data/Images/Normal/003.JPG": "79ac85a3a700342f83ec0a179dd20f15173b64378049208295edd59170c31043",
+    "pipe_fryum/Data/Images/Normal/004.JPG": "595a7522148b0b04ad5a46d449c0df8ec8e5e479c3c249519d9836dabf25fc3c",
+    "pipe_fryum/Data/Images/Normal/005.JPG": "1267dd0f57e80c1d112d3f43d4b0178a88fffbcf3d8dc98fdb2e03906acc8bed",
+    "pipe_fryum/Data/Images/Normal/007.JPG": "19797aa8a7e30eed24bef5ad7fe03ef0dfb2c3265da06e4b2bed5b2cf6e347a9",
+    "pipe_fryum/Data/Images/Normal/008.JPG": "5abc092eb6d00b4363552f43995624a0597cdc71efd9bfd89dc91dcbf83079f4",
+    "pipe_fryum/Data/Images/Normal/009.JPG": "ed7ffa8a78447d549b5770f2d578a524b696f6dc5e734320a2c0fc6e2e0728f9",
+    "pipe_fryum/Data/Images/Normal/010.JPG": "5c308542ec39bf694832ab0ba87d05ef2448473c6ac0f04ba541125a685eba3f",
+    "pipe_fryum/Data/Images/Normal/011.JPG": "3fc5adfcedddca583b6c44596cc687c9fa39e891591652d13c0d9e018e1f072a",
+    "pipe_fryum/Data/Images/Normal/014.JPG": "eae37cfc544e81586fe7c629274db469f69b4e9edfa65a7b660cee1854aef38f",
+    "pipe_fryum/Data/Images/Normal/015.JPG": "c3c9b00046558e1542e880841cd39d31375d9f3585c20a3c110da611c5b07c9a",
+    "pipe_fryum/Data/Images/Normal/016.JPG": "b00102625cb571016dcba906ffc8267794f6b252462e1b0617ad26885907aa22",
+    "pipe_fryum/Data/Images/Normal/017.JPG": "52d88688a0f809dbcdd0b59e8b6e1ed4aae54a4da9d1fa4cb8e03c7c6e879f84",
+    "pipe_fryum/Data/Images/Normal/018.JPG": "e2501944faa7b2030da07dee31133bd048265395bb6b7f233402cb27df458199",
+    "pipe_fryum/Data/Images/Normal/019.JPG": "20cf62c6dc87517b1a2c495c098c68bd0cb986a50371e4fb8ae02184e6e6443d",
+    "pipe_fryum/Data/Images/Normal/020.JPG": "adb437d48e6a4dc32548ff91857355ab8772cae17736e621e2e5af40ded73771",
+    "pipe_fryum/Data/Images/Normal/021.JPG": "0e170628c649ce69cb0af222803e8fee92c9bad2a865d4ad4fdde971856f9525",
+    "pipe_fryum/Data/Images/Normal/022.JPG": "2cdaa16eb5db466e7d46f18ce91f6c3e777f8a67d5c4c209c22d663572f1eb1b"
+  }
+}

@@ -27,7 +27,7 @@ from fit_reference_only_calibration import ANGLES, heldout_groups, patch_footpri
 from run_assignment_protocol import image_content_manifest, references
 from src.backbones import get_model
 from src.post_eval import _ranked_pixel_metrics, mean_top1p
-from src.utils import get_dataset_info, rotate_image
+from src.utils import dists2map, get_dataset_info, rotate_image
 
 MODES = ('base448', 'route896', 'adaptive', 'mean3', 'threshold_iter')
 SCALES = {'base448': (448,), 'route896': (448, 896), 'adaptive': RESOLUTIONS, 'mean3': RESOLUTIONS,
@@ -440,13 +440,13 @@ def common_shape(shape):
     return tuple(map(min, zip(*retained)))
 
 
-def evaluate_pixels(data, cls, rows, predictions, use_448=False):
+def evaluate_pixels(data, cls, rows, predictions, use_448=False, full_frame=False):
     shapes, valid = [], []
     for row in rows:
         with Image.open(data/cls/'test'/row['sample']) as image:
             shape = (image.height, image.width)
         shapes.append(shape)
-        valid.append(common_shape(shape))
+        valid.append(shape if full_frame else common_shape(shape))
     total = sum(height*width for height, width in valid)
     print(f'{cls}: restoring {len(rows)} heatmaps ({"all 448" if use_448 else "selected scales"})',
           flush=True)
@@ -455,7 +455,7 @@ def evaluate_pixels(data, cls, rows, predictions, use_448=False):
         scores = np.memmap(scratch, mode='w+', dtype=np.float64, shape=(total,))
         weights = np.memmap(scratch, mode='r+', dtype=np.float64,
                             offset=scores.nbytes, shape=(total,))
-        return rank_pixel_maps(data, cls, rows, predictions, use_448, shapes, valid, scores, weights)
+        return rank_pixel_maps(data, cls, rows, predictions, use_448, shapes, valid, scores, weights, full_frame)
 
 
 def pixel_score_blocks(scores, weights):
@@ -492,14 +492,15 @@ def pixel_score_blocks(scores, weights):
             bucket.close()
 
 
-def rank_pixel_maps(data, cls, rows, predictions, use_448, shapes, valid, scores, weights):
+def rank_pixel_maps(data, cls, rows, predictions, use_448, shapes, valid, scores, weights, full_frame=False):
     offset = regions = excluded_gt = 0
     restore_s = 0.
     for index, (row, shape, (height, width)) in enumerate(zip(rows, shapes, valid)):
         scales = (448,) if use_448 else row['pixel_scales']
         patches = [(res, predictions[f'{index}_{res}']) for res in scales]
         start = perf_counter()
-        merged = sum(restore(patch, shape, res, 'crop_aligned') for res, patch in patches)/len(patches)
+        merged = sum(dists2map(patch, shape) if full_frame else restore(patch, shape, res, 'crop_aligned')
+                     for res, patch in patches)/len(patches)
         restore_s += perf_counter()-start
         stop = offset + height*width
         scores[offset:stop] = merged[:height, :width].ravel()
@@ -678,7 +679,8 @@ def evaluate_variant(output, config, image_only, variant):
                         print(f'{cls}: reuse equivalent pixel metrics ({variant})', flush=True)
             if pixel is None:
                 with np.load(output/f'{cls}.npz', allow_pickle=False) as predictions:
-                    pixel = evaluate_pixels(data, cls, rows, predictions, use_448=variant == '448')
+                    pixel = evaluate_pixels(data, cls, rows, predictions, use_448=variant == '448',
+                                            full_frame=config.get('full_frame', False))
             if variant:
                 pixel['_fingerprint'] = fingerprint
                 atomic_json(checkpoint, pixel)
@@ -728,6 +730,7 @@ def main():
     parser.add_argument('--warmup', type=int, default=1)
     parser.add_argument('--limit', type=int, help='Label-blind deterministic test subset, for smoke only.')
     parser.add_argument('--image-only', action='store_true')
+    parser.add_argument('--full-frame', action='store_true', help='Use the official full-image map restoration for pixel evaluation.')
     parser.add_argument('--pixel-variant', choices=('both', '448', 'routed'), default='both')
     parser.add_argument('--resume', action='store_true', help='Resume threshold_iter class predictions in the same output.')
     parser.add_argument('--high-fraction', type=float, default=.05)

@@ -1,40 +1,27 @@
 # Single-image AnomalyDINO demo
 
-The demo runs the DINOv2 ViT-S/14 backbone at fixed 448 resolution. It builds a patch memory bank from normal training images selected by the frozen manifest at `configs/anomalydino/reference_manifest.json`. The manifest stores the prepared AnomalyDINO view's `data_root` and SHA-256 hashes of every selected support; the demo verifies the same files in the raw VisA tree before use. The category, shot count and seed determine the support images. The default input is `candle/Data/Images/Anomaly/001.JPG`.
+The course v2 demo accepts one product image and saves its anomaly score, OK/NG decision, heatmap, and overlay. It uses DINOv2 ViT-S/14 at 448 pixels and verifies the reference and calibration image hashes against the frozen manifest.
 
-The image score is the mean of the largest 1% of patch cosine distances. The alarm threshold is calibrated from the support images only: for each support, held-out patches are scored against the remaining support/rotation bank, and the threshold is the maximum top-1% score across supports. The decision is **NG iff score > threshold**. This is an empirical support-only threshold, not a guaranteed false-positive rate. The plotted heatmap is the restored and smoothed 448 patch-distance map; its colors are normalized for display and are not a separate pixel-level classifier.
+The score is the mean of the largest 1% of patch cosine distances. The threshold is the 95th percentile (higher observed value) of scores from the first 20 sorted normal training files in that category. These files are excluded from the support bank. A score above the threshold produces NG. The heatmap shows the restored, smoothed patch distances.
 
-## Run
+## Run or record the course demo
 
-From the `intro-to-cv` project root:
+From the repository root, prepare VisA and the AnomalyDINO environment following [the reproduction guide](../REPRODUCE.md). Use this command pair to reproduce the recorded candle examples with 1 shot and seed 0:
 
-```powershell
-python demo/demo_image.py
+```bash
+MANIFEST=configs/anomalydino/course_v2_references.json
+python demo/demo_image.py --device cuda:0 --reference-manifest "$MANIFEST" \
+  --input data/raw/visa/candle/Data/Images/Normal/0016.JPG \
+  --output-dir demo/runs/course_v2/normal
+python demo/demo_image.py --device cuda:0 --reference-manifest "$MANIFEST" \
+  --input data/raw/visa/candle/Data/Images/Anomaly/001.JPG \
+  --output-dir demo/runs/course_v2/anomaly
+python demo/pack_recording.py demo/runs/course_v2/normal demo/runs/course_v2/anomaly \
+  --output demo/anomaly_demo.zip
 ```
 
-Choose another category and image:
+Use `--device cpu` on a machine without CUDA. To inspect a different product, set `--category` and `--input`. The script can score images outside the VisA directory. Use `--data-root` if VisA is elsewhere. The first run needs the official DINOv2 Hub source and weights. Point `DINOV2_SOURCE_DIR` to the source checkout and `TORCH_HOME` to the weights cache for an offline run.
 
-```powershell
-python demo/demo_image.py --category cashew --input data/raw/visa/cashew/Data/Images/Anomaly/000.JPG --device cuda:0
-```
+The packager produces an MP4 and includes each scene's input, heatmap and JSON. The course recording showed candle normal `0016.JPG` (score 0.155616, OK) and candle anomaly `001.JPG` (score 0.369021, NG) at a threshold of 0.211878. These are VisA images (Zou et al., ECCV 2022, CC BY 4.0).
 
-Use CPU for a small smoke run when no CUDA device is available:
-
-```powershell
-python demo/demo_image.py --device cpu
-```
-
-Options include `--data-root`, `--reference-manifest`, `--shot`, `--seed`, and `--output-dir`. Each run saves a PNG panel, a copy of the input image, and a JSON record with the score, threshold, decision, and support filenames. The record stores paths relative to the run directory, so the directory can be moved before packaging. By default the directory name includes the timestamp.
-
-## Requirements
-
-Install the AnomalyDINO dependencies listed in `AnomalyDINO/requirements.txt` in the project's intended Python environment. The first run also needs the DINOv2 hub source and pretrained weights available locally or network access for PyTorch Hub. Set `DINOV2_SOURCE_DIR` to a local DINOv2 checkout to avoid fetching the source; this variable does not provide pretrained weights by itself.
-
-## Recorded outputs
-
-Both examples use one normal reference, seed 0 and the same threshold of 0.180234. The product images come from VisA (Zou et al., ECCV 2022, CC BY 4.0).
-
-| Input | Image score | Decision | Outputs |
-| --- | ---: | --- | --- |
-| Candle normal 0016 | 0.142305 | OK | [Heatmap](examples/normal.png) · [Run details](examples/normal.json) |
-| Candle anomaly 001 | 0.380532 | NG | [Heatmap](examples/anomaly.png) · [Run details](examples/anomaly.json) |
+The original [standalone examples](examples/) used the legacy support-only threshold. Pass the course v2 manifest as above to reproduce the submission recording.

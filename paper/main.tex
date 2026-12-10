@@ -1,216 +1,189 @@
-% Course project manuscript using the CVPR 2026 conference style.
-% The course arXiv ID is added only to the Canvas copy after assignment.
+% AIAA3201 course manuscript, updated VisA protocol.
 \documentclass[10pt,twocolumn,letterpaper]{article}
-\usepackage[final]{cvpr}
+\usepackage{cvpr}
 \usepackage{times}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{xspace}
 \usepackage{etoolbox}
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=blue]{hyperref}
 \def\paperID{0000}
 \def\confName{CVPR}
 \def\confYear{2026}
-\newcommand{\method}{\textsc{RouteAD}\xspace}
 \newcommand{\CourseArxivId}{}
-\title{From Uniform Multi-Scale Fusion to Selective Refinement for Few-Shot Industrial Anomaly Detection}
+\title{Budgeted Memory Updates and Selective High-Resolution Refinement\\for Few-Shot Industrial Anomaly Detection}
 \author{Zicong Chen\\The Hong Kong University of Science and Technology (Guangzhou)\\\and Siyuan Yu\\The Hong Kong University of Science and Technology (Guangzhou)}
 \begin{document}
 \maketitle
 \ifdefempty{\CourseArxivId}{}{\begin{center}\small arXiv: \CourseArxivId\end{center}}
+
 \begin{abstract}
-Industrial anomaly inspection must detect a defective product and identify its pixels from very few defect-free references. We study this setting on six VisA categories through three stages: a registered difference and autoencoder baseline, a frozen DINOv2 nearest-neighbor system, and a resolution-routed inspection policy. The final policy uses 224-pixel scores to admit candidates for memory updates, makes the image-level decision at 448 pixels after iterative rescoring, and computes 896-pixel maps only for alarmed images. In three-seed 1-shot tests, the 448-pixel reference system reaches 94.91 image AUROC and 97.73 pixel AUROC. With a two-image-per-class-per-round update cap, routed pixel AP rises from 46.82 to 51.24 while the final 448 scores and decisions stay fixed at that cap. The admission audit records seven anomalous candidates blocked by the 224-pixel gate. We report false-positive and false-negative cases, capacity ablations, and runtime on an NVIDIA A6000. Code and experiment details are in our \href{https://github.com/snowgoose1975/Few-Shot-Industrial-Visual-Anomaly-Detection}{public GitHub repository}.
+Few-shot industrial inspection must rank an image for rejection and localize defects using only a few normal references. We compare nearest-template difference, official AnomalyDINO, and a resolution-routed variant on six VisA categories. All three methods share the same support filenames at 1, 2, 4, and 8 shots for three seeds. Our variant scores every image at 448 pixels, screens low-score candidates at 224 before updating the 448 memory bank, and replaces maps at 896 only for images flagged by the final 448 score. In the one-shot setting, mean image AUROC is 62.66 for template difference, 94.66 for official AnomalyDINO, and 95.35 for the variant. The variant raises pixel AUROC from 97.67 to 98.46. A before-and-after comparison isolates the image-score change from memory updates. At the fixed one-shot threshold, updates lower the false-positive rate from 48.07\% to 26.46\% and reduce recall from 94.22\% to 90.17\%. Five observed errors show which defects the 448 alarm misses and where normal items still trigger 896 maps. Code and experiment details are in our \href{https://github.com/snowgoose1975/Few-Shot-Industrial-Visual-Anomaly-Detection}{public GitHub repository}.
 \end{abstract}
 
 \section{Introduction}
-Industrial inspection has an asymmetric data problem. A production line can supply many normal images, while defects are scarce, diverse, and costly to label. A useful detector therefore learns a notion of normality from a small support set and returns both an image-level decision and a spatial anomaly map. The image score controls rejection; the map helps an operator verify the alarm and locate damage.
+A product can be unusual at two distinct scales. A missing component changes the object as a whole, whereas a tiny scratch may occupy just a few pixels. A production line needs an image score to decide whether an item warrants review and an anomaly map to help an operator locate the evidence. When only one or a few defect-free examples are available, ordinary changes in texture, pose, and lighting also look novel.
 
-This project follows the course progression from hand-designed comparisons to pretrained visual features and a targeted reliability intervention. Part 1 exposes the sensitivity of pixel differences to registration and illumination. Part 2 adopts AnomalyDINO, which stores patch features from normal references and retrieves nearest neighbors in a frozen DINOv2 representation. Part 3 addresses a practical mismatch: a full-resolution map is costly for every item, yet coarse maps can miss small defects. We route computation by role. A 224-pixel score controls candidate admission, the 448-pixel model makes the final image alarm after iterative rescoring, and an 896-pixel pass refines localization for images that alarm.
+We start with a nearest-template baseline. The normal image that best matches the overall appearance provides a direct reference for pixel differences. Two acceptable parts can differ in many pixels, and a small defect may contribute less to the image score than an ordinary surface change. AnomalyDINO addresses the first issue by comparing patch descriptors from a frozen DINOv2 model, but a small reference bank can still omit normal variation. Simply raising resolution on every image also increases the number of descriptors and makes memory and retrieval more expensive.
 
-Our study compares a classical normal-only baseline and a frozen foundation-feature baseline under a common six-category VisA protocol. We then introduce a sequential resolution policy with per-round admission caps of 0, 1, 2, 4, or 8 images per class. The capacity sweep shows that cap 8 lowers fixed-threshold FPR while also lowering recall. The experiments cover six categories and one GPU, so conclusions are limited to this course benchmark.
+Our pilot experiments considered averaging scores and maps across 224, 448, and 896 pixels. The final study evaluates a staged policy that gives each resolution a different role. The low-resolution model screens candidates for adding normal variation to the bank. The middle resolution supplies the image ranking and alarm. High resolution supplies a new localization map for the images that alarm. We measure how bank updates change image scores and compare the resulting full-image pixel maps with those of the official model. We evaluate all three methods with identical reference selections.
 
 \section{Related work}
-Unsupervised industrial anomaly detection has progressed from distribution modeling and retrieval to synthetic supervision and foundation representations. MVTec AD established a benchmark with normal training data and pixel masks for test defects~\cite{bergmann2019mvtec}. PaDiM models patch-wise feature distributions~\cite{defard2021padim}; PatchCore stores representative patch features and uses nearest-neighbor distances~\cite{roth2022patchcore}. DRAEM trains a discriminative embedding using synthetic anomalies~\cite{zavrtanik2021draem}, while CutPaste creates pseudo-defects by copying image regions~\cite{li2021cutpaste}. EfficientAD targets low-latency detection~\cite{batzner2024efficientad}, and MVTec AD 2 adds difficult lighting and transparent objects~\cite{hecklerkram2026mvtecad2}.
+MVTec AD established a benchmark with normal training images and pixel masks for test defects~\cite{bergmann2019mvtec}. PaDiM fits patch-feature distributions~\cite{defard2021padim}, while PatchCore scores patches by retrieval from a representative memory bank~\cite{roth2022patchcore}. The latter makes the choice of normal examples central to the quality and cost of the detector. DRAEM learns from simulated defects~\cite{zavrtanik2021draem}, and CutPaste constructs synthetic irregularities for self-supervised learning~\cite{li2021cutpaste}. Our memory updates use frozen representations and score unlabeled candidates without training a scoring head.
 
-Self-supervised vision transformers provide reusable patch descriptors. DINOv2 learns visual features without task labels~\cite{oquab2024dinov2}. AnomalyDINO uses these descriptors for few-shot patch retrieval~\cite{damm2025anomalydino}. VisionAD studies memory construction and provides an external comparison~\cite{visionad2025}. AnomalyCLIP learns prompts for zero-shot anomaly detection using auxiliary training data~\cite{zhou2024anomalyclip}. Segment Anything offers promptable foreground segmentation~\cite{kirillov2023segmentanything}. We keep the baseline PCA mask settings when testing resolution routing. Our experiments cover six categories from VisA~\cite{zou2022visa}.
+DINOv2 learns visual representations without task labels~\cite{oquab2024dinov2}. AnomalyDINO uses its patch descriptors for nearest-neighbor anomaly detection from few normal references~\cite{damm2025anomalydino}. VisionAD also studies nearest-neighbor search with vision foundation models and memory-bank design~\cite{visionad2025}. AnomalyCLIP uses object-agnostic prompts for zero-shot anomaly detection~\cite{zhou2024anomalyclip}. We focus on a paired few-shot comparison with official AnomalyDINO.
+
+EfficientAD targets low-latency industrial inspection~\cite{batzner2024efficientad}. Our evaluation likewise tracks time and memory, with selective high-resolution inference as the primary way to limit expensive map generation. MVTec AD 2 adds difficult illumination and transparent objects~\cite{hecklerkram2026mvtecad2}. We leave evaluation under those acquisition shifts for future work. Segment Anything offers a possible source of foreground masks~\cite{kirillov2023segmentanything}. We retain AnomalyDINO's agnostic foreground settings. VisA supplies the official train/test split and segmentation masks used here~\cite{zou2022visa}.
 
 \section{Method}
-\subsection{Part 1: classical normality modeling}
-The template baseline aligns each test image to one seeded normal reference using ECC, computes a smoothed grayscale absolute difference, and applies a threshold calibrated on normal validation images. A compact convolutional autoencoder trained on normal images supplies a second reconstruction-error map. Both return a binary image decision and a thresholded pixel mask. Table~\ref{tab:part1} reports the formal six-class comparison at 128$\times$128, averaged over three seeds. Each category uses 40 normal calibration images; each seed evaluates 960 test occurrences across all six categories. The template method retains more pixel detail, while the autoencoder ranks images better. This difference reflects the autoencoder's smooth reconstructions.
+\subsection{Part 1: nearest-template difference}
+Let $\mathcal{R}$ be the normal references for a particular category, shot count and seed. We convert the query to grayscale and resize its shorter edge to 448 pixels. We resize each reference to that query grid without registration. For a resized query $x$ and reference $r$ let $D_r=|x-r|$ be the pixelwise grayscale difference. The closest reference is the minimizer of the spatial mean of $D_r$ over $\mathcal{R}$. We smooth its difference map with a $5\times5$ Gaussian kernel and use the mean of its highest one percent of pixel values as the image score. Pixel evaluation restores the map to the input dimensions. This simple baseline assigns one whole-image reference before scoring, so a good match at one position does not compensate for local geometric or photometric differences elsewhere.
 
-\begin{table*}[t]
-\centering\small
-\caption{Part 1 formal benchmark across six VisA categories, mean $\pm$ standard deviation over three seeds. Metrics are percentages; AUPRO integrates to FPR 0.3.}
-\label{tab:part1}
-\begin{tabular}{l|ccc|ccc}
-\toprule
-Method & I-AUROC & I-AP & FPR/FNR & P-AUROC & P-AP & AUPRO\\
-\midrule
-Template difference & 63.91$\pm$5.50 & 75.17$\pm$4.52 & 5.13$\pm$0.53 / 81.00$\pm$4.11 & 83.62$\pm$0.30 & 20.91$\pm$0.53 & 54.05$\pm$1.43\\
-Autoencoder & 71.89$\pm$1.26 & 81.91$\pm$1.11 & 2.74$\pm$0.90 / 73.83$\pm$3.47 & 73.90$\pm$2.23 & 3.82$\pm$0.39 & 49.49$\pm$3.16\\
-\bottomrule
-\end{tabular}
-\end{table*}
+For each category and support selection, we compute the same score on 20 reserved normal training images. The OK/NG threshold is their 95th percentile, using the higher order statistic. This is an empirical operating point based on a small normal sample. Image AUROC uses the continuous score before the threshold is applied.
 
-\subsection{Part 2: frozen patch retrieval}
-For a category, let $\mathcal{R}$ be the selected normal reference images. A frozen DINOv2 encoder produces normalized patch descriptors $z_{i,p}\in\mathbb{R}^{384}$ for reference image $i$ and patch $p$. The reference descriptors form a memory bank $\mathcal{M}=\{z_{i,p}:i\in\mathcal{R},p\in\Omega_i\}$. For each test patch $q$, anomaly evidence is the nearest-neighbor distance
+\subsection{Part 2: official AnomalyDINO}
+We use the official \href{https://github.com/dammsi/AnomalyDINO}{AnomalyDINO implementation} and the pretrained \href{https://github.com/facebookresearch/dinov2}{DINOv2 ViT-S/14 weights}, with agnostic preprocessing and a shorter input edge of 448 pixels~\cite{damm2025anomalydino,oquab2024dinov2}. The normal references, with the configured rotation augmentation, supply patch descriptors. After normalization, a query patch $q$ receives the distance
 \begin{equation}
- d(q)=1-\max_{z\in\mathcal{M}} q^{\mathsf T}z.
+ d(q;\mathcal{M})=1-\max_{z\in\mathcal{M}} q^{\mathsf T}z ,
 \end{equation}
-The image score is the mean of the highest one percent of patch distances. For pixel evaluation, we upsample and smooth the patch map. We calibrate category thresholds using normal support data and hold them fixed for test evaluation. We use the official \href{https://github.com/dammsi/AnomalyDINO}{AnomalyDINO implementation} and \href{https://github.com/facebookresearch/dinov2}{DINOv2 ViT-S/14 weights}~\cite{damm2025anomalydino,oquab2024dinov2}. We vary the reference count over 1, 2, 4, and 8 images with three reference seeds.
+where $\mathcal{M}$ is the normal memory bank. The image score averages the highest one percent of patch distances after the configured foreground masking. For pixel evaluation we bilinearly restore the patch grid to the original image and smooth it with a Gaussian of standard deviation four pixels. Official nearest-neighbor scoring uses CPU FAISS and the backbone runs on the GPU.
 
-\subsection{Part 3: resolution-routed inspection}
-\label{sec:routing}
-The same frozen DINOv2 backbone operates at all three input sizes (Fig.~\ref{fig:pipeline}). It first scores the whole batch at 448 pixels and caches the patch descriptors. Images with usable foreground and scores at or below the 448 alarm threshold become admission candidates. A separate, frozen 224-pixel bank screens them under a per-class, per-round cap $C\in\{0,1,2,4,8\}$. Each admitted image contributes cached 448-pixel features to the 448 bank and retains its intake score. Over at most three rounds, the remaining images are rescored against the growing 448 bank. The final 448 scores and support-calibrated threshold determine OK or NG.
+\subsection{Part 3: budgeted updates and selective maps}
+Figure~\ref{fig:pipeline} shows how the resolutions share the same frozen backbone. Each class starts with separate 224, 448 and 896 banks from the same selected normal reference files. At 224 and 448, we estimate fixed score thresholds from held-out normal support descriptors. With multiple supports, the held-out image cannot match patches from that same reference. At one shot, spatially held-out patches are scored against admissible support patches with overlap exclusions. The maximum held-out normal support score sets each internal threshold.
 
-The three-scale baseline averages raw image scores and restored pixel maps. In the routed method, the 896-pixel map replaces the 448-pixel map for each alarmed image. Memory updates draw candidates from the same unlabeled test batch that we evaluate. The resulting scores therefore depend on the other images in that batch.
+The 448 pass scores all items and caches their foreground descriptors. In each round, items with usable foreground and a current score at or below the 448 threshold are considered in increasing order of score. An item enters only if it also passes the fixed 224 gate. At most one item per category is admitted in a round, with at most three rounds and 256 cached 448 descriptors added per admitted image. The 224 bank stays fixed during screening. The scores of admitted images remain fixed at intake. Remaining images receive updated 448 scores using the new keys. For a cached patch the nearest-neighbor update is the minimum of its previous distance and the distance to the new keys. Adding keys can only reduce the distance.
+
+The latest 448 score fixes the alarm. The 896 bank is built from the original supports and is used only for alarmed images. The 896 map replaces the 448 map for those images, while all other images keep their 448 maps. The 896 computation never changes the image score or OK/NG decision. In particular, an image missed by the alarm receives no high-resolution map.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{figures/pipeline.pdf}
-\caption{Resolution routing on an unlabeled test batch. The 448-pixel path carries detection scores. The 224-pixel gate screens low-score candidates, whose cached 448-pixel patches can expand the 448 bank. Only NG images receive a replacement map computed at 896 pixels.}
+\caption{Resolution routing. One frozen backbone operates at all three input sizes. Low-score candidates with usable foreground enter the frozen 224 gate. Each accepted item contributes cached 448 descriptors, up to one image per round for three rounds. The latest 448 score makes the final alarm. NG images alone receive replacement maps at 896.}
 \label{fig:pipeline}
 \end{figure*}
 
-\section{Experimental setup}
-We use the six course VisA categories: candle, capsules, cashew, chewing gum, fryum, and pipe fryum. The test set contains 960 unique images. For each capacity in the Part 3 sweep, we evaluate the same images at four shot counts and three seeds, for 11,520 image occurrences per capacity. Part 2 uses three independent support selections per shot count and holds the extractor and scorer fixed across the 448-pixel shot curve. Part 3 compares 448-only and routed maps on a shared ROI.
+\section{Experimental protocol}
+\subsection{Data, calibration, and shared support}
+We use the official VisA 1cls split for candle, capsules, cashew, chewing gum, fryum, and pipe fryum. The test set has 960 unique images across the six categories. It contains both normal and anomalous images. We sort each category's normal training files by filename and reserve the first 20 for the demo threshold. They enter none of the reference banks. We save the filenames and hashes of the selected supports in a frozen manifest and use identical selections for the template, official, and improved methods. Uniform sampling without replacement uses seeds 0, 1, and 2. Within each seed, the 1-, 2-, 4-, and 8-shot sets are prefixes of the same random ordering.
 
-We report image AUROC, AP, fixed-threshold FPR and recall, along with pixel AUROC, AP and AUPRO integrated over FPR $[0,0.3]$. Test labels are used for metrics and failure analysis. Thresholds and admissions use normal-reference calibration and unlabeled scores. The classical baselines use 128-pixel inputs and a separate evaluation pipeline, so their results provide context for the controlled AnomalyDINO comparisons. The Part 2 fixed-448 benchmark evaluates the full image. Part 3 adaptive ablations, including the 448-only comparator, use a shared spatial ROI across scales. Runtime measurements use one NVIDIA RTX A6000. The wall-clock run covers bank construction, inference, map generation and evaluation on 960 images for one-shot seed 0. Feature extraction and scoring timers exclude image reading and preprocessing. Bank size counts the flat 384-dimensional vector payload.
+The demo runs the fixed 448 feature model on a single product image. Its image alarm uses the category's reserved 20 normal images, scored against the selected normal support bank. This threshold is separate from the held-out-support thresholds used by the batch policy. The demo returns the image score, OK/NG, and a full-image heatmap.
+
+\subsection{Evaluation scope}
+Image AUROC is the primary metric. We compute it separately for each category from the pre-threshold scores. For pixel AUROC, we include all pixels of every test image. Normal images have all-zero masks, so any score on a normal image enters the negative pixel pool. The query-specific heatmaps used for presentation do not rescale scores used to calculate AUROC. For each seed, we average categories equally and report the mean and sample standard deviation of the three seed results. The per-category table retains the category means. The accompanying CSV records seed values and per-category standard deviations.
+
+The official reference model and the template baseline score each test image independently. The improved method updates its bank using unlabeled items from the same evaluated category batch. This is a batch-transductive comparison. In these runs, test labels and masks are used only for metrics and case review after prediction. We settled on the one-item budget and resolution routing after a pilot on the same VisA test split. The revised experiments reevaluate that fixed policy with shared reference images. The split was already familiar from the pilot, so an independent test of the policy on new batches remains open.
 
 \section{Results}
-\subsection{Few-shot foundation-feature baseline}
-Table~\ref{tab:shot} shows the image-level benefit from more normal references: image AUROC rises from 94.91 to 97.09 across 1 to 8 shots. Pixel AUROC stays high, while pixel AP improves from 44.22 to 48.66. At one shot, the false-positive rate is 39.20\% at the fixed operating point, with 92.06\% recall. In Part 1, the formal six-class macro gives the template method higher pixel AUROC, AP, and AUPRO than the autoencoder. The autoencoder has higher image metrics and lower FPR, with recall still limited by its fixed threshold. The contrast is consistent with the two methods' different scoring maps: reconstruction smooths local defects, while template differences preserve edges and texture.
+\subsection{Ranking across shot counts}
+Table~\ref{tab:macro} and Fig.~\ref{fig:shots} compare the three methods. With one support, the template yields 62.66 image AUROC and 75.03 pixel AUROC. Additional references offer more opportunities for an overall match, but do little to correct position and appearance changes in the pixelwise comparison. Its image AUROC stays near 61--63 across the four shot counts. Official AnomalyDINO improves as the number of normal references grows, reaching 96.93 image AUROC at eight shots.
+
+The improved model has the highest six-category means at all shot counts for both AUROC metrics. The image margins over official AnomalyDINO are 0.69, 0.34, 0.18, and 0.05 percentage points from one to eight shots. The corresponding pixel margins are 0.79, 0.62, 0.58, and 0.58 points. At eight shots, the 0.05-point image gain is smaller than the variation across the three reference seeds.
 
 \begin{table*}[t]
 \centering\small
-\caption{AnomalyDINO on six VisA classes, mean $\pm$ standard deviation over three reference seeds. Values are percentages.}
-\label{tab:shot}
-\begin{tabular}{c|cc|cc|ccc}
+\caption{Matched-reference results on six VisA categories. Entries are percentages, mean $\pm$ sample standard deviation over three seed-level category macros. Bold marks the largest mean within each shot and metric block. Ties at the shown precision share bold.}
+\label{tab:macro}
+\begin{tabular}{c@{\quad}ccc@{\quad}ccc}
 \toprule
-Shots & I-AUROC & I-AP & FPR & Recall & P-AUROC & P-AP & AUPRO\\
+ & \multicolumn{3}{c}{Image AUROC} & \multicolumn{3}{c}{Pixel AUROC}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Shot & Template & Official & Improved & Template & Official & Improved\\
 \midrule
-1 & 94.91$\pm$1.27 & 96.75$\pm$0.82 & 39.20$\pm$2.07 & 92.06$\pm$4.93 & 97.73$\pm$0.10 & 44.22$\pm$0.15 & 94.35$\pm$0.27\\
-2 & 96.25$\pm$0.04 & 97.64$\pm$0.09 & 15.50$\pm$6.76 & 86.06$\pm$6.14 & 97.92$\pm$0.11 & 45.55$\pm$0.71 & 94.83$\pm$0.28\\
-4 & 96.61$\pm$0.10 & 97.95$\pm$0.04 & 11.57$\pm$4.11 & 87.17$\pm$1.69 & 98.10$\pm$0.08 & 47.38$\pm$0.91 & 95.04$\pm$0.17\\
-8 & 97.09$\pm$0.15 & 98.21$\pm$0.10 & 9.11$\pm$2.53 & 84.89$\pm$6.67 & 98.24$\pm$0.03 & 48.66$\pm$0.41 & 95.26$\pm$0.12\\
-\bottomrule
+\input{tables/macro}
 \end{tabular}
 \end{table*}
 
-\subsection{Per-category behavior}
-The one-shot macro conceals substantial differences in the fixed operating point. Table~\ref{tab:perclass} summarizes the three-seed means by category. Image AUROC exceeds 88\% in every class, but FPR ranges from 8.9\% for capsules to 85.3\% for pipe fryum. Pixel AUROC is comparatively high for most classes, while pixel AP is low for candle and capsules. This pattern is consistent with sparse defect pixels: ranking the image or the negative pixels well does not guarantee precise defect-region retrieval. The operating point therefore needs category-specific validation.
-
-\begin{table*}[t]
-\centering\small
-\caption{AnomalyDINO 448-pixel, 1-shot results by class, averaged over three seeds. Values are percentages.}
-\label{tab:perclass}
-\begin{tabular}{l|cc|ccc}
-\toprule
-Category & I-AUROC & I-AP & FPR & P-AUROC & P-AP\\
-\midrule
-Candle & 88.86 & 90.25 & 73.67 & 98.01 & 27.68\\
-Capsules & 97.13 & 98.33 & 8.89 & 94.60 & 36.49\\
-Cashew & 91.47 & 95.76 & 9.33 & 99.02 & 51.98\\
-Chewing gum & 98.73 & 99.42 & 38.67 & 99.53 & 68.64\\
-Fryum & 97.06 & 98.69 & 19.33 & 96.21 & 37.43\\
-Pipe fryum & 96.19 & 98.05 & 85.33 & 99.01 & 43.11\\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\subsection{Resolution comparison}
-We compare the fixed 448-pixel system with uniform three-scale averaging and the adaptive threshold route on the same one-shot seed-0 run (Table~\ref{tab:scales}). Uniform averaging gives the strongest image AUROC among these runs. Adaptive routing produces the highest pixel AP, while preserving much of the pixel AUROC and AUPRO improvement over 448-only inference. This comparison supports the role split: fine maps help localize defects, while score fusion changes the image ranking and may alter the operating point.
-
-\begin{table*}[t]
-\centering\small
-\caption{One-shot seed-0 resolution comparison on 960 test images. Pixel metrics use the shared ROI. Wall-clock includes bank build, inference, map generation, and metric evaluation. Metrics are percentages.}
-\label{tab:scales}
-\begin{tabular}{l|ccccc|c}
-\toprule
-Setting & I-AUROC & I-AP & P-AUROC & P-AP & AUPRO & Time (s)\\
-\midrule
-448 fixed & 95.27 & 97.01 & 97.76 & 44.65 & 94.15 & 1,446.27\\
-Uniform 224/448/896 mean & 96.11 & 97.62 & 98.77 & 50.99 & 95.16 & 2,127.40\\
-Adaptive threshold route & 95.42 & 97.42 & 98.68 & 52.39 & 95.00 & 1,585.21\\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The archived six-class, three-seed \href{https://github.com/zqhang/AnomalyCLIP}{AnomalyCLIP} runs~\cite{zhou2024anomalyclip} give 94.5 image AUROC, 96.8 pixel AUROC, and 85.5 AUPRO. AnomalyCLIP uses prompts pretrained on auxiliary data and needs no target-category references. Our \href{https://github.com/Qiqigeww/VisionAD}{VisionAD} runs~\cite{visionad2025} give 96.17/96.93/97.51/98.07 image AUROC and 97.42/97.75/97.94/98.16 pixel AUROC at 1/2/4/16 shots. These comparisons are descriptive because the backbones and protocols differ.
-
-\subsection{Capacity and routed localization}
-Table~\ref{tab:capacity} summarizes the one-shot capacity sweep. Since 896-pixel inference only runs after the fixed 448-pixel alarm, routed and 448-only image metrics are identical within each cap. At cap 2, the routed pixel AP is 51.24 versus 46.82 for the 448-only map, a gain of 4.42 points. Pixel AUROC is 98.57 versus 98.06. At cap 8, pixel AP reaches 52.49, but the image false-positive rate falls to 7.72\% while recall also falls to 75.11\%. The cap changes which examples enter the reference bank over rounds, so image metrics vary across cap settings; they do not change between 448 and routed variants at the same cap.
-
-Table~\ref{tab:capacity} reports the one-shot slice. Separately, the gate audit pools all four shot counts, covering 11,520 image occurrences per cap. At cap 2, it checks 552 candidates and blocks all seven anomalies. At cap 8, it checks 2,205 candidates and blocks 98 of the 128 anomalies, admitting the other 30. The checked pool changes with capacity.
-
-\begin{table*}[t]
-\centering\small
-\caption{One-shot capacity ablation, mean over three seeds. All pixel metrics use the adaptive pipeline's shared ROI. The 448-only route uses 448-pixel maps throughout; the routed variant substitutes 896-pixel maps for alarmed images. Metrics are directly comparable within this shared region. Values are percentages.}
-\label{tab:capacity}
-\begin{tabular}{c|cc|cc|cc}
-\toprule
-$C$ & I-AUROC & FPR / Rec. & P-AUROC 448 & P-AUROC R. & P-AP 448 & P-AP R.\\
-\midrule
-0 & 94.91 & 39.20 / 92.06 & 97.73 & 98.38 & 44.77 & 49.89\\
-1 & 95.32 & 26.13 / 88.06 & 97.96 & 98.51 & 46.08 & 50.81\\
-2 & 95.77 & 20.26 / 85.61 & 98.06 & 98.57 & 46.82 & 51.24\\
-4 & 95.87 & 15.43 / 81.44 & 98.14 & 98.61 & 47.05 & 51.78\\
-8 & 95.17 & 7.72 / 75.11 & 98.18 & 98.66 & 47.39 & 52.49\\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{figures/capacity.pdf}
-\caption{Candidate capacity controls the balance between operating-point FPR and recall. Routed pixel AP improves with cap, while the conservative 224-pixel gate blocks many anomalous candidates.}
-\label{fig:capacity}
-\end{figure}
-
-\begin{figure*}[!t]
-\centering\includegraphics[width=.88\textwidth,height=.48\textheight,keepaspectratio]{figures/routed_cases.pdf}
-\caption{Paired 448 and 896 anomaly maps for four images routed to 896 in the cap-4, 1-shot, seed-0 run. The maps use the shared evaluation region and one score scale. The final row is a normal pipe fryum image flagged by the 448 alarm. The case selection illustrates individual behaviors.}
-\label{fig:routed_cases}
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/course_v2_shots.pdf}
+\caption{Image and full-image pixel AUROC by number of reference images. Points are six-category macro means. Error bars show one sample standard deviation over seeds 0, 1, and 2.}
+\label{fig:shots}
 \end{figure*}
 
-\subsection{Efficiency}
-The Part 3 timing runs use GPU PyTorch retrieval on an A6000. At one shot and seed 0, wall-clock including evaluation is 1,446.27 s for 448-only, 2,127.40 s for the three-scale mean, and 1,585.21 s for adaptive routing at cap 8. Inference plus map restoration averages 314.4, 978.5, and 454.3 ms/image, respectively, excluding bank construction and metric ranking.
+\subsection{Per-category behavior}
+Table~\ref{tab:classes} shows where the macro gains come from. For one-shot pipe fryum, the template baseline reaches a pixel AUROC close to 94 while its image ranking is near chance. A small normal pattern of high pixel scores can dominate the top-one-percent image statistic even when many defect pixels are correctly ranked above the background.
 
-The separate Part 2 fixed-448 run uses GPU feature extraction and CPU FAISS. At one shot and seed 0, extraction averages about 26 ms/image and scoring about 0.56 s/image across the six classes. Class banks contain 8,704 to 12,288 vectors with 384 dimensions, or 13.4 to 18.9 MB of flat vector storage. Peak allocated GPU memory is 112 to 120 MiB, and peak reserved memory is 132 to 152 MiB.
+The improved method also does not improve image AUROC in every category. At eight shots, candle image AUROC changes from 92.94 to 92.91, while the macro image margin is only 0.05 points. Chewing gum loses a small amount of pixel AUROC at each shot count. Pixel AUROC is more consistent in this experiment. A high pixel AUROC can coexist with visible responses on normal texture, because correct ranking of many background pixels contributes to the aggregate.
 
-\subsection{Qualitative cases and failure analysis}
-The 24 Part 1 cases contain 12 false positives and 12 false negatives. Eight missed defects are small or weak after resizing; four are obscured by normal structural responses. We attribute six false alarms to geometry or alignment and six to texture, reflectance, or lighting. Table~\ref{tab:failures} lists the case IDs and hypotheses. The supplementary atlas includes each paired template and autoencoder panel, along with 20 additional fixed-448 AnomalyDINO errors.
-
-Figure~\ref{fig:routed_cases} compares 448 and 896 maps for the same four Part 3 alarms. The last image has a normal ground truth and remains a false alarm after routing because the final image decision comes from the 448 score. Misses at 448 receive no 896 pass. Figure~\ref{fig:qual} shows four additional Part 2 examples with binary masks.
-
-\begin{table*}[!t]
+\begin{table*}[t]
 \centering\small
-\caption{Taxonomy of the 24 curated Part 1 failure cases. The accompanying case archive records the category, method, and panel for each ID.}
-\label{tab:failures}
-\begin{tabular}{l|c|l}
+\caption{Category-level image and pixel AUROC in percent, averaged over seeds 0, 1, and 2. Bold marks the best displayed value among methods for the same category, shot and metric. Seed-level scores and standard deviations are in the accompanying CSV.}
+\label{tab:classes}
+\begin{tabular}{cl@{\quad}ccc@{\quad}ccc}
 \toprule
-Cause & Outcome and count & Case IDs\\
+ & & \multicolumn{3}{c}{Image AUROC} & \multicolumn{3}{c}{Pixel AUROC}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Shot & Category & Template & Official & Improved & Template & Official & Improved\\
 \midrule
-Small or weak defect after resizing & FN (8) & 01, 02, 05, 06, 09, 10, 18, 22\\
-Local structure obscured by normal responses & FN (4) & 13, 14, 17, 21\\
-Normal geometry or alignment residual & FP (6) & 03, 07, 08, 12, 15, 16\\
-Normal texture, reflectance, or lighting residual & FP (6) & 04, 11, 19, 20, 23, 24\\
-\bottomrule
+\input{tables/categories}
 \end{tabular}
 \end{table*}
 
-\begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{figures/qualitative.pdf}
-\caption{Four fixed-448 AnomalyDINO cases. From left to right: input, official ground-truth mask, anomaly map, and the support-calibrated binary prediction.}
-\label{fig:qual}
-\end{figure}
+\subsection{Ablation: before and after bank updates}
+We compare the saved 448 image scores before and after updating the bank within each improved run (Table~\ref{tab:ablation}). This comparison holds the support images, query features, input order and internal 448 threshold fixed. The initial 448 ranking agrees with the official image ranking in the six-category macro at all shots. The change therefore isolates the effect of candidate admission and rescoring on image ranking. The 896 replacement happens afterward and cannot contribute to the image AUROC gain.
+
+At one shot, the largest effect is at the fixed threshold. The six-category macro false-positive rate drops from 48.07\% to 26.46\%, while recall falls from 94.22\% to 90.17\%. In every shot condition, memory growth leaves all scores unchanged or moves them downward. This makes fewer alarms possible under a fixed threshold, but a reduction in false alarms can come with missed defects. At eight shots, the change in recall is below a quarter of a percentage point.
+
+Across the 12 shot/seed settings, the gate checks 273 candidates and admits 213 among 11,520 image occurrences. Only one checked candidate has an anomaly label, and the gate rejects it. Thus the observed admitted set has no annotated anomalies under this budget. The small number of anomalous candidates checked gives little evidence about how the gate handles contaminated batches. A useful next control would compare the same update budget with and without the 224 screen on a separate set of batches.
+
+\begin{table*}[t]
+\centering\small
+\caption{Controlled image-score ablation within the improved method. Before and after refer to the same 448 features and fixed 448 threshold, with memory updates applied only in the after column. AUROC, false-positive rate and recall are category macros in percent, averaged over three seeds. The 896 column is the fraction of test-image occurrences sent to 896.}
+\label{tab:ablation}
+\begin{tabular}{c@{\quad}cc@{\quad}cc@{\quad}cc@{\quad}r}
+\toprule
+ & \multicolumn{2}{c}{Image AUROC $\uparrow$} & \multicolumn{2}{c}{FPR $\downarrow$} & \multicolumn{2}{c}{Recall $\uparrow$} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Shot & Before & After & Before & After & Before & After & 896 (\%)\\
+\midrule
+\input{tables/ablation}
+\end{tabular}
+\end{table*}
+
+\subsection{Efficiency}
+Both DINO runs use an NVIDIA RTX A6000 with four host threads. Table~\ref{tab:efficiency} reports average elapsed inference time per test image, weighted by image count across categories and seeds, and the maximum peak allocated GPU memory over those runs. Timing includes reading, preprocessing, feature extraction and scoring. The improved timing also includes candidate checking, 448 rescoring and the 896 passes taken. The table excludes initial bank construction, CPU heatmap restoration, score file writing and metric computation.
+
+Official AnomalyDINO uses CPU FAISS, whereas the improved method uses GPU PyTorch for normalized retrieval. The improved implementation takes less time on this setup but allocates more device memory. The time difference includes the retrieval backend change and cannot establish an algorithm-only speedup. Peak allocated memory includes the resident model, bank construction and inference. Official memory excludes the separate threshold process. The 448 path stores extra query features and the improved variant holds banks at three resolutions, which matters when references increase. About 52--68\% of images go to 896, depending on the shot count, so these runs also show how sensitive the workload is to the alarm threshold. The lightweight CPU template takes about 12 ms per image at 1-shot seed 0, excluding map restoration and evaluation, and uses no GPU.
+
+\begin{table*}[t]
+\centering\small
+\caption{Measured inference time and peak allocated GPU memory on one RTX A6000. Bold marks the lower measured value in each pair. The official run uses CPU FAISS for neighbor search and the improved run uses GPU PyTorch. These times describe the two implementations.}
+\label{tab:efficiency}
+\begin{tabular}{c@{\qquad}rr@{\qquad}rr}
+\toprule
+ & \multicolumn{2}{c}{Inference (ms/image) $\downarrow$} & \multicolumn{2}{c}{Peak GPU memory (MiB) $\downarrow$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Shot & Official & Improved & Official & Improved\\
+\midrule
+\input{tables/efficiency}
+\end{tabular}
+\end{table*}
+
+\subsection{Five difficult examples}
+Figure~\ref{fig:cases} contains five observed errors from the improved 1-shot, seed-0 run. We selected false negatives and false positives from distinct classes after prediction. Table~\ref{tab:errors} provides the image scores and thresholds. This selection illustrates failure mechanisms and does not estimate how common they are.
+
+The pipe fryum mask is near an edge, where the 448 map already responds to normal surface variation. The candle defect in one of four nominally identical objects does not produce a clear response at the marked location. The fryum defect is small and the heatmap scatters its response across the object. All three final scores are below threshold, so high-resolution localization is skipped. The chewing gum and cashew inputs are normal. Their 896 heatmaps still respond to local surface and contour regions, but the false alarms come from the 448 scores. Replacing those maps cannot turn either alarm into an OK decision.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/course_v2_cases.pdf}
+\caption{Five difficult cases from the improved 1-shot, seed-0 run. Each column shows the input, official mask, and actual map used for evaluation. Gold boxes indicate where to look for small annotated defects. All heatmaps share a display scale. FP indicates a normal image flagged by 448 and then routed to 896. FN indicates a missed anomaly that retains its 448 map.}
+\label{fig:cases}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Final image scores for Fig.~\ref{fig:cases}. An alarm occurs when the 448 image score exceeds the fixed support threshold. The map resolution records the route actually taken.}
+\label{tab:errors}
+\input{tables/difficult_cases}
+\end{table*}
 
 \section{Discussion and limitations}
-The results separate ranking quality from operational behavior. High image AUROC does not ensure a low false-positive rate at a chosen threshold, as the one-shot baseline demonstrates. More memory can reduce FPR, but cap 8 also lowers recall; memory updates are not uniformly beneficial when admission decisions are uncertain. The routed 896 pass improves pixel metrics on the alarmed population and leaves alarm scores untouched. Its gains therefore concern localization, not detection coverage.
+The results support two different use cases. With few supports, the memory updates reduce some false positives from underrepresented normal appearances. This can matter in production, where reviewing every unusual-looking normal product is costly. The same score shift can mask subtle defects. Deciding whether this operating point is useful requires an explicit cost of a missed defect and a validation batch that represents expected normal variation. The reported drop in false positives is tied to the fixed threshold and is not a statement about all possible operating points.
 
-Several limitations constrain interpretation. We evaluate six VisA categories, use three reference seeds for the AnomalyDINO shot curve, and report one-shot timings from a single A6000. The changing memory bank couples admission policy to later image metrics. The 224 gate admits some anomalous samples, so memory contamination remains possible: at cap 8, 30 of 128 anomaly candidates examined by the gate enter memory across the evaluation occurrences. That rate argues for a guarded deployment protocol. Thresholds should be calibrated on known normal data, candidate admission should remain capped, and the first admitted batches should be reviewed before enabling persistent updates. Tests do not cover deployment shifts such as new cameras, products, or illumination regimes. Part 2 reports full-image pixel metrics; Part 3 adaptive ablations, including its 448-only comparator, use the shared ROI. A next step is to evaluate bank updates across all 12 classes and repeated seeds, with a separate audit of anomalous references admitted to memory.
+The pixel results concern the complete policy. They combine a changed 448 bank with replacement maps for the images routed to 896. We have isolated the image-score effect of updates by replaying the saved scores. To isolate the pixel contribution of the 896 pass, a follow-up could compare the all-448 maps from the same updated bank with the routed maps, including a stratification by defect size. Pixel AUROC alone may conceal false activations on small normal structures. Precision-recall behavior or recall at a fixed false-positive rate would add information for an inspection operator.
+
+The batch evaluation gives the improvement access to other unlabeled test items from the same category. A streaming production line may see a different mix of product variants and defects over time. If a defective item were admitted, its patches could reduce scores for related defects elsewhere in the batch. The one checked anomaly in the current audit does not provide a strong estimate of this risk. A cleaner follow-up would form the update pool from a separate stream, then evaluate held-out batches and vary the contamination rate under a fixed decision policy. A backend-matched timing study would also help separate the cost of routing from the effect of implementation.
 
 \section{Conclusion}
-We implemented a three-stage few-shot inspection study spanning registered differences, frozen DINOv2 patch retrieval, and resolution-routed inference. On six VisA categories, the one-shot 448-pixel baseline yields strong pixel AUROC but a high fixed-threshold FPR. Routing 896-pixel maps to alarmed images improves pixel AP; bounded admission changes later operating behavior and keeps blocked anomalous candidates out of the memory bank. The measurements support using high resolution for targeted localization. The admission gate reduces contamination, though anomalous samples can still enter memory.
+We compared template difference, official AnomalyDINO, and a resolution-routed variant under a shared few-shot protocol on six VisA categories. The variant improves the observed macro image and pixel AUROC at all four shot counts, with the largest image margin at one shot. Updating the bank lowers false alarms at the measured threshold while also lowering recall. The 896 pass supplies localization maps for alarmed images and leaves the image decision fixed. The results motivate a separate update stream and a backend-matched timing comparison before using the batch policy in production.
 
 \clearpage
 \bibliographystyle{ieeenat_fullname}

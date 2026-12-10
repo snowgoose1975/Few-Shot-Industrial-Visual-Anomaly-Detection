@@ -147,7 +147,9 @@ def select_names(data,cls,shot,seed):
                       "    with torch.inference_mode():")
     guarded_sync = ('                if torch.cuda.is_available() and str(getattr(model, "device", "cuda")).startswith("cuda"):\n'
                     '                    torch.cuda.synchronize() # Synchronize CUDA kernels before measuring time')
-    text=replace_once(text,guarded_sync,'                if cuda_active: torch.cuda.synchronize()')
+    original_sync = '                torch.cuda.synchronize() # Synchronize CUDA kernels before measuring time'
+    text=replace_once(text,guarded_sync if guarded_sync in text else original_sync,
+                      '                if cuda_active: torch.cuda.synchronize()')
     text=text.replace("'peak_gpu_allocated_bytes': int(torch.cuda.max_memory_allocated()),",
                       "'peak_gpu_allocated_bytes': int(torch.cuda.max_memory_allocated()) if cuda_active else None,")
     text=text.replace("'peak_gpu_reserved_bytes': int(torch.cuda.max_memory_reserved()),",
@@ -156,6 +158,11 @@ def select_names(data,cls,shot,seed):
                       "'gpu': torch.cuda.get_device_name() if cuda_active else 'CPU', 'faiss_on_cpu': faiss_on_cpu,")
     text=text.replace("'after reference build; includes resident model, query allocations; excludes calibration job'",
                       "'includes resident model, reference build and query allocations; excludes calibration job'")
+    path.write_text(text)
+    path=tmp/'run_anomalydino.py';text=path.read_text()
+    text=replace_once(text,'first_image = os.listdir(f"{args.data_root}/{object_name}/train/good")[0]',
+                      'from reference_selection import select_names\n                            '
+                      'first_image = select_names(args.data_root, object_name, shot, seed)[0]')
     path.write_text(text)
     path=tmp/'tools/fit_reference_only_calibration.py';text=path.read_text()
     text=replace_once(text,'selected = sorted(folder.iterdir())[seed*shot:(seed+1)*shot]',
@@ -348,9 +355,24 @@ def main():
     parser.add_argument('--resolutions',nargs='+',type=int,default=[448])
     parser.add_argument('--stage',choices=['prepare','predict','evaluate','all'],default='all')
     parser.add_argument('--device',default='cuda:0')
+    parser.add_argument('--reference-manifest',type=Path)
     parser.add_argument('--output',type=Path,default=ROOT/'results_assignment/random_reference_v1')
     args=parser.parse_args();data=args.data_root.resolve();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
-    manifest=references(data,args.objects,args.shots,args.seeds)
+    if args.reference_manifest:
+        frozen=json.loads(args.reference_manifest.read_text(encoding='utf-8'))
+        selected={f'{cls}/{shot}/{seed}':frozen['references'][f'{cls}/{shot}/{seed}']
+                  for cls in args.objects for shot in args.shots for seed in args.seeds}
+        for key,names in selected.items():
+            cls,shot,_=key.split('/')
+            reserved={Path(name).name for name in frozen['calibration'][cls]}
+            if len(names)!=int(shot) or len(set(names))!=len(names) or reserved.intersection(names):
+                raise ValueError(f'Invalid frozen course reference selection: {key}')
+            for name in names:
+                if Path(name).name!=name or hashlib.sha256((data/cls/'train/good'/name).read_bytes()).hexdigest()!=frozen['support_sha256'][f'{cls}/{name}']:
+                    raise ValueError(f'Support image differs from course manifest: {cls}/{name}')
+        manifest={**frozen,'references':selected,'data_root':str(data)}
+    else:
+        manifest=references(data,args.objects,args.shots,args.seeds)
     mp=out/'reference_manifest.json'
     if mp.exists() and json.loads(mp.read_text())!=manifest:raise ValueError('Reference plan differs; choose another output')
     test_images = {cls: sorted((data/cls/'test').glob('*/*.JPG')) for cls in args.objects}

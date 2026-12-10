@@ -1,13 +1,17 @@
-﻿# Course submission
+# Course submission
 
-The manuscript uses the CVPR 2026 LaTeX author kit linked in the assignment. Compile the camera-ready source in this directory with `latexmk -pdf main.tex` or `tectonic main.tex`. The body must occupy 6–8 pages, excluding the bibliography. The abstract ends with the public project repository.
+Use the current course handout for the submission requirements. It calls for a 6–8 page report excluding references, a public GitHub repository with a clear README, and a runnable demo or recorded demonstration packaged as `anomaly_demo.zip`. arXiv upload is optional. An older handout in the workspace has different requirements; follow the current version provided by the instructor.
 
-Before uploading, check the rendered PDF against the assignment:
+The manuscript source is `main.tex`. Compile the CVPR LaTeX source with `latexmk -pdf main.tex` or `tectonic main.tex`. Before submission, check that the body length excludes the references and that both authors and the confirmed HKUST (Guangzhou) affiliation are present.
 
-- Both authors and the confirmed HKUST (Guangzhou) affiliation appear on page one.
-- Related work cites all ten recommended papers, plus VisA and Segment Anything from the course bibliography. It also cites VisionAD.
-- Methods cover Parts 1, 2, and 3. Experiments report image AUROC, AP, and fixed-threshold FPR, plus pixel AUROC, AP, and AUPRO at the stated integration limit.
-- The fixed-448 table reports variability across three reference selections for 1/2/4/8 shots. The paper includes timing, peak-memory, and memory-bank measurements, pipeline figure, ablations, qualitative panels, and categorized failure cases.
-- The public repository opens without authentication. Its README links to dependencies, dataset preparation, weights, commands, and representative results.
+## Course requirements checklist
 
-Submit the final LaTeX sources to arXiv. After the permanent identifier is assigned, set `\CourseArxivId` in the Canvas copy of the manuscript, recompile, and verify that the ID appears on the first page. The Canvas submission consists of the report PDF and `anomaly_demo.zip`. The demo archive includes the walkthrough video and examples with input, anomaly score, OK/NG decision, and heatmap.
+- Abstract and introduction state the task and motivation; the abstract ends with the public repository URL.
+- Related work covers all ten papers in the recommended reading list and cites the dataset, pretrained models, external repositories, and borrowed components.
+- The report explains the baseline, official AnomalyDINO reproduction, and exactly one improvement in the team's own words.
+- Comparisons use the same reference selections, data split, preprocessing, and evaluation code. Report image AUROC (main metric), pixel AUROC, 1/2/4/8-shot variation across seeds 0/1/2, runtime, peak GPU memory, and all test-time refinements. AP and AUPRO are optional; if AUPRO is included, use the 0.30 FPR integration limit.
+- Include quantitative tables, controlled ablations, a clear pipeline, representative qualitative results, and discussion of actual failure cases and limitations. The course asks for five difficult examples; select observed examples and explain them without inventing failure categories.
+- The demo accepts a product image and shows an image-level score, OK/NG decision, and pixel heatmap. Package the video and representative outputs into `anomaly_demo.zip`.
+- Keep the GitHub repository public and ensure its README covers dependencies, data preparation, model weights, training/evaluation commands, and representative results. The current local course v2 documents and result summaries must be pushed to the public repository before the submission links to them as published material.
+
+An arXiv upload is optional. If the team chooses to upload, switch the CVPR template from review to camera-ready, then include the assigned arXiv identifier on the first page of the Canvas report PDF. Canvas requires the report PDF and `anomaly_demo.zip`; it does not require raw source files.

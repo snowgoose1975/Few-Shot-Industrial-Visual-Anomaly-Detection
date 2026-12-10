@@ -89,11 +89,26 @@ def run(args: argparse.Namespace) -> tuple[Path, Path]:
     encoder = Encoder(model, masks[args.category])
 
     with torch.inference_mode():
+        plan = json.loads(args.reference_manifest.read_text(encoding="utf-8"))
+        calibration = plan.get("calibration", {}).get(args.category)
         bank, threshold, coverage = build_bank(
-            encoder, support_images, 448, rotations[args.category], device, calibrate=True
+            encoder, support_images, 448, rotations[args.category], device, calibrate=calibration is None
         )
+        threshold_source = "reference-only rotation and patch holdout"
+        if calibration is not None:
+            if len(calibration) != 20 or {Path(name).name for name in calibration} & {p.name for p in supports}:
+                raise ValueError("Expected 20 reserved calibration images disjoint from support.")
+            calibration_scores = []
+            for name in calibration:
+                path = args.data_root / name
+                if hashlib.sha256(path.read_bytes()).hexdigest() != plan["calibration_sha256"][name]:
+                    raise ValueError(f"Calibration image differs from the manifest: {name}")
+                calibration_scores.append(score(bank.lookup(encoder.extract(read_rgb(path), 448, query=True))))
+            threshold = float(np.quantile(calibration_scores, .95, method="higher"))
+            coverage = None
+            threshold_source = "95th percentile (higher) of 20 sorted held-out normal training images"
         if threshold is None or not np.isfinite(threshold):
-            raise RuntimeError("Support-only 448 calibration did not produce a finite alarm threshold.")
+            raise RuntimeError("448 calibration did not produce a finite alarm threshold.")
         query = encoder.extract(query_image, 448, query=True)
         patch_distances = bank.lookup(query)
         image_score = score(patch_distances)
@@ -127,11 +142,12 @@ def run(args: argparse.Namespace) -> tuple[Path, Path]:
         "decision": label, "image_score": image_score,
         "threshold": threshold, "threshold_rule": "NG iff image_score > threshold",
         "score_rule": "mean of the largest 1% of patch cosine distances at 448 resolution",
-        "threshold_source": "maximum same-image held-out score across selected normal supports; reference-only rotation/patch holdout calibration",
+        "threshold_source": threshold_source,
         "resolution": 448, "model": "dinov2_vits14", "device": str(device),
         "support_images": [path.name for path in supports],
         "support_seed": args.seed, "support_shot": args.shot,
         "support_calibration_coverage": coverage,
+        "calibration_images": [Path(name).name for name in calibration] if calibration else None,
         "heatmap": figure_path.name,
     }
     score_path.write_text(json.dumps(result, indent=2), encoding="utf-8")

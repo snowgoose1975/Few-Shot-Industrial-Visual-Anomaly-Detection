@@ -1,10 +1,10 @@
-# Reproduce the experiments
+# Reproduce the course v2 experiments
 
-Run commands from the repository root unless a section changes directory. Use fresh output directories for changed configurations. The tables in `reports/` are the archived study results.
+Commands below assume the repository root as the working directory. They reproduce the course v2 protocol in `Project_2__Few_Shot_Industrial_Visual_Anomaly_Detection.pdf`. Keep the frozen reference manifest and use a fresh output directory for any new run. The recorded GPU results use an NVIDIA A6000.
 
-## Prepare VisA
+## 1. Prepare VisA
 
-Download the [official VisA archive](https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar) and extract it at `data/raw/visa`. Part 1 expects `split_csv/1cls.csv` and each category directory at that level. Prepare the AnomalyDINO view with the official Spot-the-Difference utility. Run the utility in a Python environment with NumPy and Pillow, such as the AnomalyDINO environment below.
+Download the [official VisA archive](https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar) and extract it so `data/raw/visa` contains `split_csv/1cls.csv` and the category folders. Then prepare the 1-class directory expected by AnomalyDINO:
 
 ```bash
 git clone https://github.com/amazon-science/spot-diff.git data/spot-diff
@@ -13,74 +13,60 @@ python data/spot-diff/utils/prepare_data.py --split-type 1cls \
   --split-file data/raw/visa/split_csv/1cls.csv
 ```
 
-AnomalyDINO reads `data/visa_pytorch/1cls`. The study uses candle, capsules, cashew, chewinggum, fryum and pipe_fryum.
+The resulting AnomalyDINO data root is `data/visa_pytorch/1cls`. The experiments use candle, capsules, cashew, chewinggum, fryum, and pipe_fryum. Do not use test labels for calibration, threshold selection, or method settings.
 
-## Part 1
+## 2. Part 1 template baseline
 
-`uv sync --locked` installs the CPU environment for Python 3.12. Freeze a new configuration before training or evaluating a new run. Omit the category and seed filters for the full experiment.
+Use Python 3.12 and the locked project environment. The checked-in manifest freezes 1/2/4/8-shot reference selections for seeds 0/1/2 and reserves the first 20 normal training filenames in sorted order for threshold calibration. Those calibration files are not support images.
 
 ```bash
 uv sync --locked
-uv run python -m unittest discover -s tests -v
-uv run intro-to-cv part1-formal prepare --data-root data/raw/visa \
-  --config-output configs/part1/repro_v1.json \
-  --integrity-output outputs/part1/repro_integrity.json
-uv run intro-to-cv part1-formal run --config configs/part1/repro_v1.json \
-  --run-id visa-part1-smoke --categories candle --seeds 0
+uv run python src/intro_to_cv/experiments/course_v2.py run \
+  --data-root data/raw/visa \
+  --manifest configs/anomalydino/course_v2_references.json \
+  --output outputs/course_v2_part1
 ```
 
-Run `uv run intro-to-cv part1-formal report --config configs/part1/repro_v1.json --run-id <complete-run-id>` after all six classes and three seeds finish. The report reader uses the saved formal outputs from that run.
+The output `per_class_seed.csv` is the Part 1 input used in the final comparisons. To create a new split, run the script's `prepare` stage with a new manifest filename. This starts a new reference-selection experiment.
 
-The report command selects and renders paired failure cases. Open the panels and fill the `visible_phenomenon` and `hypothesized_mechanism` columns in `failures.csv` before marking the annotation item in the completion checklist. Base the first column on what the panel shows and use the second for your interpretation. The [archived case taxonomy](reports/part1/final/visa-part1-formal-v1-20261115/attempt_005/failure_taxonomy.csv) records the categories used in the paper.
+## 3. Part 2 and Part 3 on GPU
 
-## AnomalyDINO environment and smoke run
+Use a separate Python 3.10 environment for AnomalyDINO. The recorded environment used Python 3.10.22, PyTorch 2.4.1, torchvision 0.19.1, FAISS CPU 1.7.4, and NumPy 1.26.4. Install a PyTorch/torchvision build compatible with the host CUDA driver, then install the remaining packages from `AnomalyDINO/requirements.txt`. On an A6000 GPU, verify CUDA is visible before running the experiment.
 
-Use a separate Python 3.10 environment. Install a PyTorch and torchvision pair suited to the machine's CUDA runtime before installing `AnomalyDINO/requirements.txt`. The recorded experiment used PyTorch 2.4.1 and torchvision 0.19.1. FAISS runs on CPU.
+The first run downloads or loads the official DINOv2 ViT-S/14 source and pretrained weights through PyTorch Hub. For an offline setup, set `DINOV2_SOURCE_DIR` to a local official DINOv2 checkout and `TORCH_HOME` to the cache containing the weights. These paths must point to the intended source and checkpoint.
 
-DINOv2 loads pretrained ViT-S/14 through PyTorch Hub. For an offline copy, set `DINOV2_SOURCE_DIR` to the official DINOv2 checkout containing `hubconf.py` and set `TORCH_HOME` to the cache holding the weights. Use a fresh output directory if the external Hub checkout or its weights change.
+From the repository root:
 
 ```bash
-cd AnomalyDINO
-export DATA_ROOT="$PWD/../data/visa_pytorch/1cls"
-export REFERENCE_MANIFEST="$PWD/../configs/anomalydino/reference_manifest.json"
-python tools/run_assignment_protocol.py --data-root "$DATA_ROOT" \
-  --objects candle --shots 1 --seeds 0 --resolutions 448 --stage prepare \
-  --output ../outputs/anomalydino/fixed448-smoke
-python tools/run_adaptive_resolution.py --stage all --mode threshold_iter \
-  --data-root "$DATA_ROOT" --reference-manifest "$REFERENCE_MANIFEST" \
-  --objects candle --shot 1 --seed 0 --limit 16 --image-only \
-  --max-added-images 2 --output ../outputs/anomalydino/adaptive-smoke
+export DATA_ROOT="$PWD/data/visa_pytorch/1cls"
+export OUT="$PWD/outputs/course_v2_gpu"
+export DEVICE=cuda:0
+export PYTHON_BIN=python
+bash AnomalyDINO/tools/run_course_v2.sh smoke "$DATA_ROOT" "$OUT"
+bash AnomalyDINO/tools/run_course_v2.sh all "$DATA_ROOT" "$OUT"
+python AnomalyDINO/tools/review_course_v2.py \
+  --output "$OUT" --data-root "$DATA_ROOT" \
+  --part1 outputs/course_v2_part1/per_class_seed.csv
 ```
 
-Use `--stage predict` for a tiny subset if a subset contains only one class label. AUROC requires both labels in the evaluation subset.
+The smoke stage runs candle/1-shot/seed 0. The full stage runs six categories, 1/2/4/8 shots, and seeds 0/1/2 for both official AnomalyDINO and the improvement. Set `PYTHON_BIN` to the Python 3.10 environment's executable if that environment is not activated. Set `DEVICE=cpu` for a small smoke check. All reported AnomalyDINO timings and memory measurements use the GPU setup described above.
 
-## Full AnomalyDINO runs
+The official method uses DINOv2 features on the GPU and FAISS nearest-neighbor search on the CPU. The improvement performs nearest-neighbor lookup with Torch on the selected device (GPU in the recorded A6000 run). The observed times reflect both the retrieval backend and the inference procedure. Both timing summaries exclude host-side map restoration and pixel-metric evaluation. The official summary adds image read/preprocessing, feature extraction, and scoring times. The improvement reports its prediction-batch inference time. We report peak CUDA allocated memory. For official AnomalyDINO, the recorded windows cover reference construction and queries. For the improvement, the window spans per-category bank construction and prediction up to host-side map restoration.
 
-Keep the two environment variables from the previous section. Run these commands from `AnomalyDINO/`.
+## 4. Inspect the archived outputs
 
-```bash
-python tools/run_assignment_protocol.py --data-root "$DATA_ROOT" \
-  --shots 1 2 4 8 --seeds 0 1 2 --resolutions 448 --stage all \
-  --device cuda:0 --output ../outputs/anomalydino/fixed448
+The local result bundle is organized under `reports/course_v2/`:
 
-bash tools/run_capacity_sweep.sh ../outputs/anomalydino/capacity
+- `comparison_per_class_seed.csv` — method, category, shot, seed, image AUROC, pixel AUROC, timing, and memory.
+- `comparison_mean_sd.csv` — per-category and unweighted macro mean and sample standard deviation across the three seeds.
+- `efficiency_by_shot.csv` — inference and peak-memory summary.
+- `admission_by_shot.csv` — candidate verification and memory-admission audit.
+- `score_ablation.csv` — fixed-448 and routed-score ablation.
+- `difficult_cases.csv` — selected observed image-level misses and false alarms.
+- `README.md` — metric definitions, provenance, and result interpretation.
 
-python tools/run_adaptive_resolution.py --stage all --mode mean3 \
-  --data-root "$DATA_ROOT" --reference-manifest "$REFERENCE_MANIFEST" \
-  --shot 1 --seed 0 --output ../outputs/anomalydino/mean3-1shot-seed0
-```
+The source run directories and VisA images are local experiment inputs/outputs and are not included in the public source release. The checked-in report tables and figures are the curated summaries.
 
-The sweep uses Bash and `flock`. It runs five capacities and saves `capacity_comparison.csv` and the 224 audit beside the run folders. Use `--pixel-variant both` when evaluating a completed adaptive job to produce pure 448 and routed summaries. Runners verify the test-image filenames and content before reusing predictions. Start a fresh output if the input data changes. Use the original code version to reopen older runs without this manifest. Exported paper tables are under `reports/part2/` and `reports/part3/`. The archived wall-clock runs cover one condition and include evaluation. Keep timings from concurrent or resumed runs out of that comparison.
+## 5. Single-image demo
 
-## Demo deliverables
-
-The single-image example uses fixed 448 inference and draws the heatmap at the input image size. See [demo/README.md](demo/README.md) for its score and calibration rules. From the repository root, run the following commands with the AnomalyDINO environment active.
-
-```bash
-python demo/demo_image.py --device cpu \
-  --input data/raw/visa/candle/Data/Images/Normal/0016.JPG \
-  --output-dir demo/output/replay/normal
-python demo/demo_image.py --device cpu --output-dir demo/output/replay/anomaly
-python demo/pack_recording.py demo/output/replay/normal demo/output/replay/anomaly \
-  --output demo/output/replay/anomaly_demo.zip
-```
+See [`demo/README.md`](demo/README.md). The demo uses the fixed 448 pipeline and the same frozen reference/calibration manifest. It writes a score, OK/NG decision, and heatmap for one image.
